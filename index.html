@@ -609,8 +609,9 @@
       }
       if (!picked.length) return alert('Select course codes or click Auto-Fill!');
       const matched = EXAMS.filter(e => picked.includes(e.code));
-      const title = RAW.meta?.examType || 'EXAMS';
-      document.getElementById('card-heading').textContent = `${title} DATE SHEET`;
+      const title = String(RAW.meta?.examType || 'EXAMS').toUpperCase();
+      const hasDateSheet = /date\s*sheet/i.test(title);
+      document.getElementById('card-heading').textContent = hasDateSheet ? title : `${title} DATE SHEET`;
       document.getElementById('card-subheading').textContent = `(${matched.length} Exams Selected • ${RAW.meta?.version || 'Fall 2026'})`;
 
       let html = `<thead><tr><th style="width:140px;">Date</th><th style="width:120px;">Day</th><th>Course Code & Name</th><th style="width:210px;">Timing</th></tr></thead><tbody>`;
@@ -652,8 +653,9 @@
       if (RAW.meta?.version) document.getElementById('meta-version').textContent = String(RAW.meta.version).toUpperCase();
       if (RAW.meta?.examType) {
         const examTitle = String(RAW.meta.examType).toUpperCase();
+        const hasDateSheet = /date\s*sheet/i.test(examTitle);
         document.getElementById('meta-exam-badge').textContent = `💀 ${examTitle} ACTIVE`;
-        document.getElementById('card-exam-title').textContent = `💀 ${examTitle} DateSheet`;
+        document.getElementById('card-exam-title').textContent = hasDateSheet ? `💀 ${examTitle}` : `💀 ${examTitle} DateSheet`;
         document.getElementById('exam-creator-heading').textContent = `${examTitle} TIME TABLE CREATOR`;
       }
       const secs = [...new Set(TT.flatMap(e => secTokens(e.section)))].sort();

@@ -8,11 +8,13 @@ Exits with a non-zero code if no valid rows are parsed, so a broken
 upload never wipes data.js.
 """
 import json, os, re, sys
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import openpyxl
 
 ROOT = Path(__file__).resolve().parent
+# Timestamps are shown to visitors in Pakistan (PKT = UTC+5, no DST).
+PKT = timezone(timedelta(hours=5))
 DEPT_ORDER = ["CS", "SE", "DS", "AI", "CY", "CI"]
 SHORT_DAYS = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday"}
 
@@ -168,7 +170,7 @@ if __name__ == "__main__":
         print("ERROR: Parsed 0 exam rows from the datesheet. The file does not match the expected layout; data.js left untouched.", file=sys.stderr)
         sys.exit(1)
 
-    now_str = datetime.now().strftime("%d %B %Y %I:%M %p").upper()
+    now_str = datetime.now(PKT).strftime("%d %B %Y %I:%M %p").upper()
     v_match = re.search(r"v(\d+(?:\.\d+)*)", Path(tt_file).name, re.I)
     meta = {
         "site": "mythicheatsheet.netlify.app",
