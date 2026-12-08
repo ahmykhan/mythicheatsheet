@@ -1,7 +1,7 @@
 window.TIMETABLE_DATA = {
   "meta": {
     "site": "mythicheatsheet.netlify.app",
-    "lastUpdated": "08 DECEMBER 2026 03:31 PM",
+    "lastUpdated": "08 DECEMBER 2026 06:50 PM",
     "version": "Fall 2026 FSC v1.1.5",
     "examType": "MIDTERM-II",
     "count": 730,
@@ -10001,8 +10001,8 @@ window.TIMETABLE_DATA = {
       "date": "19-Dec-2026",
       "day": "Saturday",
       "slot": "1:00 - 4:00",
-      "code": "EE1005",
-      "course": "Digital Logic Design"
+      "code": "EE3002",
+      "course": "\u00b5P Interfacing and Programming"
     },
     {
       "date": "19-Dec-2026",
@@ -10038,13 +10038,6 @@ window.TIMETABLE_DATA = {
       "slot": "1:00 - 4:00",
       "code": "EE3009",
       "course": "Computer Architecture"
-    },
-    {
-      "date": "19-Dec-2026",
-      "day": "Saturday",
-      "slot": "1:00 - 4:00",
-      "code": "EE3002",
-      "course": "\u00b5P Interfacing and Programming"
     },
     {
       "date": "19-Dec-2026",
@@ -10399,650 +10392,601 @@ window.TIMETABLE_DATA = {
     {
       "date": "24-Dec-2026",
       "day": "Thursday",
+      "slot": "09:00 - 12:00",
+      "code": "EE1005",
+      "course": "Digital Logic Design"
+    },
+    {
+      "date": "24-Dec-2026",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "MG5031",
       "course": "Business Processes using SAP"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "09:00 - 12:00",
       "code": "CS3003",
       "course": "Management Information Systems"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "CL3003",
       "course": "Management Information Systems - Lab"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "09:00 - 12:00",
       "code": "MT1003",
       "course": "Calculus and Analytical Geometry"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "CS5001",
       "course": "Research Methodology"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "09:00 - 12:00",
       "code": "NS1002",
       "course": "Physics for Engineers"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "MG4061",
       "course": "UI/UX Design for Analytics"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "09:00 - 12:00",
       "code": "EE2004",
       "course": "Electrical Network Analysis"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "AF4010",
       "course": "Accounting and Finance for Managers"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "09:00 - 12:00",
       "code": "NS1007",
       "course": "Applied Physics"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "AF4001",
       "course": "Accounting for Managers"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "09:00 - 12:00",
       "code": "DS3001",
       "course": "Data Analysis and Visualization"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "DL3001",
       "course": "Data Analysis and Visualization - Lab"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "09:00 - 12:00",
       "code": "CV4004",
       "course": "Highway and Traffic Engineering"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "MT1002",
       "course": "Business Math \u2013 I"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "09:00 - 12:00",
       "code": "CV1002",
       "course": "Engineering Drawing"
     },
     {
-      "date": "25-Dec-2026",
-      "day": "Friday",
+      "date": "26-Dec-2026",
+      "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "CS6053",
       "course": "Research Methodology"
     },
     {
-      "date": "26-Dec-2026",
-      "day": "Saturday",
+      "date": "28-Dec-2026",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "CS3001",
       "course": "Computer Networks"
     },
     {
-      "date": "26-Dec-2026",
-      "day": "Saturday",
+      "date": "28-Dec-2026",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "CL3001",
       "course": "Computer Networks - Lab"
     },
     {
-      "date": "26-Dec-2026",
-      "day": "Saturday",
+      "date": "28-Dec-2026",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "CS4067",
       "course": "DevOps"
     },
     {
-      "date": "26-Dec-2026",
-      "day": "Saturday",
+      "date": "28-Dec-2026",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "CV4002",
       "course": "Architecture and Town Planning"
     },
     {
-      "date": "26-Dec-2026",
-      "day": "Saturday",
+      "date": "28-Dec-2026",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "CV5056",
       "course": "Advanced Open Channel Hydraulics"
     },
     {
-      "date": "26-Dec-2026",
-      "day": "Saturday",
+      "date": "28-Dec-2026",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "SS2005",
       "course": "Sociology"
     },
     {
-      "date": "26-Dec-2026",
-      "day": "Saturday",
+      "date": "28-Dec-2026",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "CS5029",
       "course": "Programming for AI (Python)"
     },
     {
-      "date": "26-Dec-2026",
-      "day": "Saturday",
+      "date": "28-Dec-2026",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "BA5008",
       "course": "Marketing Analytics and Customer Insights"
     },
     {
-      "date": "26-Dec-2026",
-      "day": "Saturday",
+      "date": "28-Dec-2026",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "MG1011",
       "course": "Business Mathematics"
     },
     {
-      "date": "26-Dec-2026",
-      "day": "Saturday",
+      "date": "28-Dec-2026",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "MG3004",
       "course": "Human Resource Mgmt."
     },
     {
-      "date": "26-Dec-2026",
-      "day": "Saturday",
+      "date": "28-Dec-2026",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "SS2018",
       "course": "Sociology"
     },
     {
-      "date": "28-Dec-2026",
-      "day": "Monday",
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
       "slot": "09:00 - 12:00",
       "code": "AI2002",
       "course": "Artificial Intelligence"
     },
     {
-      "date": "28-Dec-2026",
-      "day": "Monday",
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "AL2002",
       "course": "Artificial Intelligence - Lab"
     },
     {
-      "date": "28-Dec-2026",
-      "day": "Monday",
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
       "slot": "09:00 - 12:00",
       "code": "AF3006",
       "course": "Financing New Ventures"
     },
     {
-      "date": "28-Dec-2026",
-      "day": "Monday",
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "CS4048",
       "course": "Data Science"
     },
     {
-      "date": "28-Dec-2026",
-      "day": "Monday",
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
       "slot": "09:00 - 12:00",
       "code": "MG2011",
       "course": "Environmental Science and Sustainability for Business"
     },
     {
-      "date": "28-Dec-2026",
-      "day": "Monday",
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "CS3011",
       "course": "Enterprise Information System"
     },
     {
-      "date": "28-Dec-2026",
-      "day": "Monday",
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "CS4095",
       "course": "Embedded Control of Robotics"
     },
     {
-      "date": "28-Dec-2026",
-      "day": "Monday",
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "SS1007",
       "course": "Islamic Studies/Ethics"
     },
     {
-      "date": "28-Dec-2026",
-      "day": "Monday",
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "CS3017",
       "course": "Enterprise Systems and Applications"
     },
     {
-      "date": "28-Dec-2026",
-      "day": "Monday",
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "CS2008",
       "course": "Numerical Computing"
     },
     {
-      "date": "28-Dec-2026",
-      "day": "Monday",
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "MG4015",
       "course": "Engineering Management"
     },
     {
-      "date": "29-Dec-2026",
-      "day": "Tuesday",
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
       "slot": "09:00 - 12:00",
       "code": "AI2001",
       "course": "Programming for AI"
     },
     {
-      "date": "29-Dec-2026",
-      "day": "Tuesday",
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "AL2001",
       "course": "Programming for AI - Lab"
     },
     {
-      "date": "29-Dec-2026",
-      "day": "Tuesday",
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
       "slot": "09:00 - 12:00",
       "code": "SS2042",
       "course": "Community Service"
     },
     {
-      "date": "29-Dec-2026",
-      "day": "Tuesday",
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "ME2001",
       "course": "Basic Mechanical Engineering"
     },
     {
-      "date": "29-Dec-2026",
-      "day": "Tuesday",
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
       "slot": "09:00 - 12:00",
       "code": "CY2004",
       "course": "Cyber Security"
     },
     {
-      "date": "29-Dec-2026",
-      "day": "Tuesday",
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "CS1003",
       "course": "Computer Programming"
     },
     {
-      "date": "29-Dec-2026",
-      "day": "Tuesday",
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
       "slot": "09:00 - 12:00",
       "code": "SS2043",
       "course": "Civics and Community Engagement"
     },
     {
-      "date": "29-Dec-2026",
-      "day": "Tuesday",
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "MG4010",
       "course": "Marketing"
     },
     {
-      "date": "29-Dec-2026",
-      "day": "Tuesday",
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "CS1010",
       "course": "Computer Programming"
     },
     {
-      "date": "29-Dec-2026",
-      "day": "Tuesday",
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "CS5145",
       "course": "Database and Operating Systems"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "CV5061",
       "course": "Construction Contracts Administration and Management"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "CS4002",
       "course": "Applied Programming"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "AF1003",
       "course": "Introduction to Financial Accounting"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "FL1003",
       "course": "Introduction to Financial Accounting Lab"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "BA3002",
       "course": "Business Data and Text Mining"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "MG4051",
       "course": "Supply Chain Operations"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "AF4011",
       "course": "Investment and Portfolio Analytics"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "CS2007",
       "course": "Human Computer Interaction"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "CV3009",
       "course": "Hydrology and Water Management"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "CS5148",
       "course": "Data Structure and Algorithms"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "ME2002",
       "course": "Applied Thermodynamics"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "CS3014",
       "course": "Applied Human Computer Interaction"
     },
     {
-      "date": "30-Dec-2026",
-      "day": "Wednesday",
+      "date": "31-Dec-2026",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "SE3002",
       "course": "Software Quality Engineering"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "09:00 - 12:00",
       "code": "CS4089",
       "course": "Programming for Business Applications"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CS4044",
       "course": "Fundamentals of Software Project Management"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "09:00 - 12:00",
       "code": "CS3006",
       "course": "Parallel and Distributed Computing"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "IO3031",
       "course": "Introduction to Internet of Things"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "09:00 - 12:00",
       "code": "MG3003",
       "course": "Basic Econometrics"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "LG3003",
       "course": "Basic Econometrics - Lab"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "09:00 - 12:00",
       "code": "CV2002",
       "course": "Fluid Mechanics"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "SE4002",
       "course": "Fundamentals of Software Project Management"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "09:00 - 12:00",
       "code": "CV2011",
       "course": "Fluid Mechanics"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "SS1013",
       "course": "Ideology and Constitution of Pakistan"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "09:00 - 12:00",
       "code": "MG1008",
       "course": "Occupational Health and Safety"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CS2011",
       "course": "Fundamentals of Databases"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "AI4009",
       "course": "Generative AI"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CS6055",
       "course": "Research Topics in Generative AI"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "AI5004",
       "course": "Advanced Topics in Generative AI"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "SS5005",
       "course": "Research Methodology"
     },
     {
-      "date": "31-Dec-2026",
-      "day": "Thursday",
+      "date": "01-Jan-2027",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CL2001*",
       "course": "Data Structures - Lab (SE, DS, AI, CY)"
     },
     {
-      "date": "01-Jan-2027",
-      "day": "Friday",
+      "date": "02-Jan-2027",
+      "day": "Saturday",
       "slot": "09:00 - 12:00",
       "code": "CS5006",
       "course": "Theory of Programming Languages"
     },
     {
-      "date": "01-Jan-2027",
-      "day": "Friday",
+      "date": "02-Jan-2027",
+      "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "MT4032",
       "course": "Stochastic Processes"
     },
     {
-      "date": "01-Jan-2027",
-      "day": "Friday",
+      "date": "02-Jan-2027",
+      "day": "Saturday",
       "slot": "09:00 - 12:00",
       "code": "CY5006",
       "course": "Advanced Network Security"
     },
     {
-      "date": "01-Jan-2027",
-      "day": "Friday",
+      "date": "02-Jan-2027",
+      "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "CS4113",
       "course": "Applied Probability in Computing"
     },
     {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "09:00 - 12:00",
-      "code": "CS1001",
-      "course": "IT in Business"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "1:00 - 4:00",
-      "code": "CL1001",
-      "course": "IT in Business - Lab"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "09:00 - 12:00",
-      "code": "CV5007",
-      "course": "Drainage Engineering"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "1:00 - 4:00",
-      "code": "CL1008",
-      "course": "Computer Science in Business Problems - Lab"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "09:00 - 12:00",
-      "code": "CV5044",
-      "course": "Advanced Design of Steel Structures"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "1:00 - 4:00",
-      "code": "CS5012",
-      "course": "Advanced Computer Networks"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "09:00 - 12:00",
-      "code": "MG5011",
-      "course": "Advanced Research Methods"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "1:00 - 4:00",
-      "code": "CS6013",
-      "course": "Recent Advances in Computer Networks"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
+      "date": "02-Jan-2027",
+      "day": "Saturday",
       "slot": "09:00 - 12:00",
       "code": "CS2001",
       "course": "Data Structures"
     },
     {
-      "date": "01-Jan-2027",
-      "day": "Friday",
+      "date": "02-Jan-2027",
+      "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "CL2001",
       "course": "Data Structures - Lab (CS)"
@@ -11051,215 +10995,264 @@ window.TIMETABLE_DATA = {
       "date": "02-Jan-2027",
       "day": "Saturday",
       "slot": "09:00 - 12:00",
-      "code": "EE3005",
-      "course": "Electromagnetic Theory"
+      "code": "CV5007",
+      "course": "Drainage Engineering"
     },
     {
       "date": "02-Jan-2027",
       "day": "Saturday",
+      "slot": "1:00 - 4:00",
+      "code": "CL1008",
+      "course": "Computer Science in Business Problems - Lab"
+    },
+    {
+      "date": "02-Jan-2027",
+      "day": "Saturday",
+      "slot": "09:00 - 12:00",
+      "code": "CV5044",
+      "course": "Advanced Design of Steel Structures"
+    },
+    {
+      "date": "02-Jan-2027",
+      "day": "Saturday",
+      "slot": "1:00 - 4:00",
+      "code": "CS5012",
+      "course": "Advanced Computer Networks"
+    },
+    {
+      "date": "02-Jan-2027",
+      "day": "Saturday",
+      "slot": "09:00 - 12:00",
+      "code": "MG5011",
+      "course": "Advanced Research Methods"
+    },
+    {
+      "date": "02-Jan-2027",
+      "day": "Saturday",
+      "slot": "1:00 - 4:00",
+      "code": "CS6013",
+      "course": "Recent Advances in Computer Networks"
+    },
+    {
+      "date": "04-Jan-2027",
+      "day": "Monday",
+      "slot": "09:00 - 12:00",
+      "code": "EE3005",
+      "course": "Electromagnetic Theory"
+    },
+    {
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "MG6001",
       "course": "Philosophy of Management Science"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "BA5003",
       "course": "Predictive Modelling"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "SS1021",
       "course": "Understanding of Holy Quran I/Introduction to Major World Religions I"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "AF3001",
       "course": "Financial Management"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "SE4001",
       "course": "Software Re-Engineering"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "CS4054",
       "course": "Bioinformatics"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "MG4009",
       "course": "Managerial Economics"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "NS1001",
       "course": "Applied Physics"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "CS4118",
       "course": "Software Evolution and Reengineering"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "CS3004",
       "course": "Software Design and Analysis"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "CV2003",
       "course": "Soil Mechanics"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "EE1011",
       "course": "Applied Physics and Electro-Mechanical Fundamentals"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "EE5035",
       "course": "Engineering Optimization"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "09:00 - 12:00",
       "code": "AF2004",
       "course": "Business Finance"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "FL3001",
       "course": "Financial Management - Lab"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "EE6011",
       "course": "Advanced Engineering Optimization"
     },
     {
-      "date": "02-Jan-2027",
-      "day": "Saturday",
+      "date": "04-Jan-2027",
+      "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "MT5037",
       "course": "Methods of Mathematical Physics"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "09:00 - 12:00",
       "code": "AI5003",
       "course": "Advanced Machine Learning"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "CS3002",
       "course": "Information Security"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "09:00 - 12:00",
       "code": "EE6007",
       "course": "Advanced Machine Learning"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "MG4528",
       "course": "Business Decision Models"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "09:00 - 12:00",
       "code": "CV5038",
       "course": "Transportation Planning"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "SE1001",
       "course": "Introduction to Software Engineering"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
-      "slot": "1:00 - 4:00",
-      "code": "CS3009",
-      "course": "Software Engineering"
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
+      "slot": "09:00 - 12:00",
+      "code": "CS1001",
+      "course": "IT in Business"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
+      "slot": "1:00 - 4:00",
+      "code": "CL1001",
+      "course": "IT in Business - Lab"
+    },
+    {
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "CS1005",
       "course": "Discrete Structures"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "MG5015",
       "course": "Strategic HR and Leadership"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "BA4001",
       "course": "Decision Science for Business"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "MT2003",
       "course": "Complex Variables and Transforms"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "MT2011",
       "course": "Complex Variables and Transforms"
     },
     {
-      "date": "04-Jan-2027",
-      "day": "Monday",
+      "date": "05-Jan-2027",
+      "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "MT2013",
       "course": "Complex Variables and Transforms"
@@ -11267,209 +11260,216 @@ window.TIMETABLE_DATA = {
     {
       "date": "05-Jan-2027",
       "day": "Tuesday",
+      "slot": "1:00 - 4:00",
+      "code": "CS3009",
+      "course": "Software Engineering"
+    },
+    {
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "09:00 - 12:00",
       "code": "CS2012",
       "course": "Introduction to Object-Oriented Programming"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "CL2012",
       "course": "Introduction to Object-Oriented Programming -Lab"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "09:00 - 12:00",
       "code": "MG5060",
       "course": "Management and Organizational Behavior"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "CS5102",
       "course": "Deep Learning"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "09:00 - 12:00",
       "code": "CS2016",
       "course": "Programming for Business"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "CL2016",
       "course": "Programming for Business - Lab"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "09:00 - 12:00",
       "code": "SE3001",
       "course": "Software Construction and Development"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "SL3001",
       "course": "Software Construction and Development - Lab"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "09:00 - 12:00",
       "code": "SE3005",
       "course": "Software Construction and Development"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "MT2005",
       "course": "Probability and Statistics"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "09:00 - 12:00",
       "code": "SS2041",
       "course": "Critical Thinking"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "MT2006",
       "course": "Probability and Statistics"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "CS4039",
       "course": "Software for Mobile Devices"
     },
     {
-      "date": "05-Jan-2027",
-      "day": "Tuesday",
+      "date": "06-Jan-2027",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "CS6018",
       "course": "Recent Advances in Deep Learning"
     },
     {
-      "date": "06-Jan-2027",
-      "day": "Wednesday",
+      "date": "07-Jan-2027",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "CS6048",
       "course": "Advanced Topics in Information Security"
     },
     {
-      "date": "06-Jan-2027",
-      "day": "Wednesday",
+      "date": "07-Jan-2027",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "CS2003",
       "course": "Data Structures and Business Applications"
     },
     {
-      "date": "06-Jan-2027",
-      "day": "Wednesday",
+      "date": "07-Jan-2027",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "CL2003",
       "course": "Data Structures and Business Applications - Lab"
     },
     {
-      "date": "06-Jan-2027",
-      "day": "Wednesday",
+      "date": "07-Jan-2027",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "MG3006",
       "course": "Operations Management"
     },
     {
-      "date": "06-Jan-2027",
-      "day": "Wednesday",
+      "date": "07-Jan-2027",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "MG5055",
       "course": "Ethics in Business Analytics"
     },
     {
-      "date": "06-Jan-2027",
-      "day": "Wednesday",
+      "date": "07-Jan-2027",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "AF4005",
       "course": "Audit and Assurance"
     },
     {
-      "date": "06-Jan-2027",
-      "day": "Wednesday",
+      "date": "07-Jan-2027",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "CY5005",
       "course": "Applied Information Security"
     },
     {
-      "date": "06-Jan-2027",
-      "day": "Wednesday",
+      "date": "07-Jan-2027",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "CS4112",
       "course": "Deep Learning"
     },
     {
-      "date": "06-Jan-2027",
-      "day": "Wednesday",
+      "date": "07-Jan-2027",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "EE2007",
       "course": "Data Communication and Networks"
     },
     {
-      "date": "06-Jan-2027",
-      "day": "Wednesday",
+      "date": "07-Jan-2027",
+      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "CS4045",
       "course": "Deep Learning for Perception"
     },
     {
-      "date": "06-Jan-2027",
-      "day": "Wednesday",
+      "date": "07-Jan-2027",
+      "day": "Thursday",
       "slot": "1:00 - 4:00",
       "code": "BA5006",
       "course": "Advanced Data Analysis"
     },
     {
-      "date": "07-Jan-2027",
-      "day": "Thursday",
+      "date": "2027-01-08 00:00:00",
+      "day": "Friday",
       "slot": "09:00 - 12:00",
       "code": "MG3002",
       "course": "Business Law"
     },
     {
-      "date": "07-Jan-2027",
-      "day": "Thursday",
+      "date": "2027-01-08 00:00:00",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "SS1015",
       "course": "Pakistan Studies"
     },
     {
-      "date": "07-Jan-2027",
-      "day": "Thursday",
+      "date": "2027-01-08 00:00:00",
+      "day": "Friday",
       "slot": "09:00 - 12:00",
       "code": "EE2001",
       "course": "Electronic Circuit Design"
     },
     {
-      "date": "07-Jan-2027",
-      "day": "Thursday",
+      "date": "2027-01-08 00:00:00",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "MT2004",
       "course": "Business Math \u2013 II"
     },
     {
-      "date": "07-Jan-2027",
-      "day": "Thursday",
+      "date": "2027-01-08 00:00:00",
+      "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CS3005",
       "course": "Theory of Automata"
