@@ -411,6 +411,7 @@
     }
     .next-exam strong { color: var(--accent); font-weight: 700; }
     .ne-label { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); border-right: 1px solid var(--accent-border); padding-right: 10px; }
+    .ne-more { font-weight: 600; font-size: 0.72em; opacity: 0.75; letter-spacing: 0.02em; }
 
     .stat-strip {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(820px, 100%);
@@ -1236,24 +1237,65 @@
     // Next upcoming exam, computed from the live datesheet
     const EXAM_MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
     function parseExamDate(s) {
-      const m = String(s || '').trim().match(/(\d{1,2})[-\/. ]([A-Za-z]{3,})[-\/. ](\d{2,4})/);
+      const str = String(s || '').trim();
+      // ISO: 2027-01-08 (optionally with a trailing time like 2027-01-08 00:00:00)
+      let m = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ].*)?$/);
+      if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+      // Common: 14-Dec-2026
+      m = str.match(/(\d{1,2})[-\/. ]([A-Za-z]{3,})[-\/. ](\d{2,4})/);
       if (!m) return null;
       const mon = EXAM_MONTHS[m[2].slice(0, 3).toLowerCase()];
       if (mon === undefined) return null;
       let y = +m[3]; if (y < 100) y += 2000;
       return new Date(y, mon, +m[1]).getTime();
     }
+    // FAST slot tokens: 24h zero-padded mornings ("09:00") but unpadded 12-hour
+    // afternoons ("1:00" = 13:00). Normalise: a single-digit hour under 9 means PM.
+    function tokenToMinutes(tok) {
+      const m = String(tok || '').match(/^(\d{1,2}):(\d{2})/);
+      if (!m) return 0;
+      let h = +m[1];
+      if (m[1].length === 1 && h < 9) h += 12;
+      return h * 60 + +m[2];
+    }
+    function parseSlotMinutes(slot) {
+      const m = String(slot || '').match(/\d{1,2}:\d{2}/);
+      return m ? tokenToMinutes(m[0]) : 0;
+    }
+    function parseSlotEndTs(dateTs, slot) {
+      const parts = String(slot || '').match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/);
+      const endMin = parts ? tokenToMinutes(parts[2]) : 23 * 60 + 59;
+      return dateTs + endMin * 60000;
+    }
 
     function computeNextExam() {
       const el = document.getElementById('next-exam');
-      const today = new Date(); today.setHours(0, 0, 0, 0);
+      if (!el) return;
+      const now = Date.now();
+      // Keep exams whose session has not ended yet; sort chronologically
       const upcoming = (EXAMS || [])
-        .map(e => ({ e, t: parseExamDate(e.date) }))
-        .filter(x => x.t !== null && x.t >= today.getTime())
-        .sort((a, b) => a.t - b.t);
-      if (!upcoming.length) return;
-      const { e } = upcoming[0];
-      el.innerHTML = `<span class="ne-label">Next up</span><span><strong>${e.code}</strong> · ${e.day || ''} ${e.date} · ${e.slot || ''}</span>`;
+        .map(e => ({ e, t: parseExamDate(e.date), end: 0 }))
+        .filter(x => x.t !== null)
+        .map(x => ({ ...x, end: parseSlotEndTs(x.t, x.e.slot) }))
+        .filter(x => x.end >= now)
+        .sort((a, b) => a.t - b.t || parseSlotMinutes(a.e.slot) - parseSlotMinutes(b.e.slot) || String(a.e.code).localeCompare(String(b.e.code)));
+      if (!upcoming.length) { el.hidden = true; return; }
+      // Group the next exam *session*: same day, same slot start
+      const first = upcoming[0];
+      const slotStart = parseSlotMinutes(first.e.slot);
+      const session = upcoming.filter(x => x.t === first.t && parseSlotMinutes(x.e.slot) === slotStart);
+      const seen = new Set(); const codes = [];
+      for (const x of session) {
+        const key = String(x.e.code);
+        if (seen.has(key)) continue;
+        seen.add(key); codes.push(key);
+      }
+      const shown = codes.slice(0, 3);
+      const extra = codes.length - shown.length;
+      const more = extra > 0 ? ` <span class="ne-more">+${extra} more</span>` : '';
+      const weekday = new Date(first.t).toLocaleDateString('en-GB', { weekday: 'long' });
+      const dateStr = new Date(first.t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      el.innerHTML = `<span class="ne-label">Next up</span><span><strong>${shown.join(', ')}</strong>${more} · ${weekday}, ${dateStr} · ${first.e.slot || ''}</span>`;
       el.hidden = false;
     }
 
