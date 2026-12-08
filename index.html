@@ -88,7 +88,7 @@
       --del-border: rgba(248,113,113,0.30);
       --font-display: "Space Grotesk", "Inter", sans-serif;
       --art-stroke: #c4b5fd;
-      --art-opacity: 0.055;
+      --art-opacity: 0.14;
       --rail-stroke: #b6a8f7;
       --rail-tint: rgba(21,28,52,0.55);
       --rail-opacity: 0.5;
@@ -161,7 +161,7 @@
       --del-border: rgba(185,28,28,0.3);
       --font-display: "Fraunces", Georgia, serif;
       --art-stroke: #1c1917;
-      --art-opacity: 0.05;
+      --art-opacity: 0.09;
       --rail-stroke: #8a4b3a;
       --rail-tint: rgba(87,68,28,0.09);
       --rail-opacity: 0.5;
@@ -237,7 +237,7 @@
       --del-border: rgba(255,42,133,0.35);
       --font-display: "Space Grotesk", "Inter", sans-serif;
       --art-stroke: #ff5ea0;
-      --art-opacity: 0.07;
+      --art-opacity: 0.17;
       --rail-stroke: #00f5d4;
       --rail-tint: rgba(45,8,69,0.6);
       --rail-opacity: 0.4;
@@ -312,7 +312,7 @@
       --del-border: rgba(248,113,113,0.3);
       --font-display: "Space Grotesk", "Inter", sans-serif;
       --art-stroke: #6ee7b7;
-      --art-opacity: 0.055;
+      --art-opacity: 0.15;
       --rail-stroke: #d4af37;
       --rail-tint: rgba(13,37,26,0.6);
       --rail-opacity: 0.45;
@@ -538,7 +538,8 @@
     .segmented button.active { background: var(--segmented-active-bg); color: var(--segmented-active-text); box-shadow: var(--segmented-active-glow); }
 
     /* ── Capture card ───────────────────────────────────── */
-    #capture-card { width: 100%; padding: 38px 34px 26px; border-radius: 18px; transition: all 0.25s; font-family: "Inter", sans-serif; }
+    #capture-card { position: relative; overflow: hidden; width: 100%; padding: 38px 34px 26px; border-radius: 18px; transition: all 0.25s; font-family: "Inter", sans-serif; }
+    #capture-card > * { position: relative; z-index: 1; }
     #capture-card .c-kicker { text-align: center; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.65; margin-bottom: 12px; }
     #capture-card .c-title { font-family: var(--font-display); font-size: 2.3rem; font-weight: 700; letter-spacing: -0.03em; text-align: center; line-height: 1.08; }
     #capture-card .c-sub { text-align: center; font-size: 0.8rem; margin-top: 8px; font-weight: 500; opacity: 0.85; }
@@ -548,28 +549,48 @@
     #capture-card td { padding: 10px 12px; font-size: 0.83rem; line-height: 1.4; }
     #capture-card .c-foot { text-align: center; margin-top: 24px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; opacity: 0.7; text-transform: uppercase; }
 
-    #capture-card.card-mythic { background: linear-gradient(165deg, #171d38 0%, #0b1020 100%); color: #e8edf7; border: 1px solid rgba(196,181,253,0.28); box-shadow: 0 30px 70px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08); }
+    /* ── Card artwork: khatam watermark, lattice trim, corner ticks, row striping ── */
+    .c-watermark { position: absolute; right: -78px; bottom: -78px; width: 240px; height: 240px; z-index: 0; }
+    .c-watermark::before, .c-watermark::after { content: ""; position: absolute; inset: 0; border: 2.5px solid var(--card-art); border-radius: 17%; }
+    .c-watermark::after { transform: rotate(45deg); }
+    .c-tick { position: absolute; width: 26px; height: 26px; z-index: 2; border: 0 solid var(--card-art-strong); }
+    .c-tick.tl { top: 11px; left: 11px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 5px; }
+    .c-tick.tr { top: 11px; right: 11px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 5px; }
+    .c-tick.bl { bottom: 11px; left: 11px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 5px; }
+    .c-tick.br { bottom: 11px; right: 11px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 5px; }
+    .c-band {
+      height: 15px; margin: 4px auto 2px; opacity: 0.9;
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
+              mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
+      background-image:
+        repeating-linear-gradient(45deg, transparent 0 8px, var(--card-art-strong) 8px 9.8px, transparent 9.8px 17px),
+        repeating-linear-gradient(-45deg, transparent 0 8px, var(--card-art-strong) 8px 9.8px, transparent 9.8px 17px);
+    }
+    #capture-card tbody tr:nth-child(even) td { background: var(--card-row); }
+
+
+    #capture-card.card-mythic { --card-art: rgba(196,181,253,0.30); --card-art-strong: rgba(251,191,36,0.55); --card-row: rgba(165,180,252,0.055); background: linear-gradient(165deg, #171d38 0%, #0b1020 100%); color: #e8edf7; border: 1px solid rgba(196,181,253,0.28); box-shadow: 0 30px 70px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08); }
     #capture-card.card-mythic .c-title { background: linear-gradient(100deg,#fde68a,#fbbf24 30%,#d8b4fe 65%,#a78bfa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
     #capture-card.card-mythic .c-bar { background: linear-gradient(90deg, #fbbf24, #a78bfa); box-shadow: 0 0 18px rgba(167,139,250,0.5); }
     #capture-card.card-mythic .c-kicker { color: #c4b5fd; }
     #capture-card.card-mythic th { color: #a5b4fc; border-bottom: 1px solid rgba(165,180,252,0.35); }
     #capture-card.card-mythic td { border-bottom: 1px solid rgba(255,255,255,0.07); }
 
-    #capture-card.card-light { background: #fffdf4; color: #1c1917; border: 1.5px solid #1c1917; }
+    #capture-card.card-light { --card-art: rgba(28,25,23,0.22); --card-art-strong: rgba(185,28,28,0.6); --card-row: rgba(28,25,23,0.045); background: #fffdf4; color: #1c1917; border: 1.5px solid #1c1917; }
     #capture-card.card-light .c-title { color: #1c1917; font-family: "Fraunces", Georgia, serif; }
     #capture-card.card-light .c-bar { background: #b91c1c; }
     #capture-card.card-light .c-kicker { color: #b91c1c; }
     #capture-card.card-light th { color: #57534e; border-bottom: 2px solid #1c1917; }
     #capture-card.card-light td { border-bottom: 1px solid #eae4d1; }
 
-    #capture-card.card-synth { background: linear-gradient(165deg, #2d0845 0%, #12062b 100%); color: #f5edff; border: 1px solid rgba(0,245,212,0.3); box-shadow: 0 30px 70px rgba(6,0,24,0.65), inset 0 1px 0 rgba(255,255,255,0.08); }
+    #capture-card.card-synth { --card-art: rgba(0,245,212,0.28); --card-art-strong: rgba(255,42,133,0.6); --card-row: rgba(0,245,212,0.05); background: linear-gradient(165deg, #2d0845 0%, #12062b 100%); color: #f5edff; border: 1px solid rgba(0,245,212,0.3); box-shadow: 0 30px 70px rgba(6,0,24,0.65), inset 0 1px 0 rgba(255,255,255,0.08); }
     #capture-card.card-synth .c-title { background: linear-gradient(100deg,#ffd319 0%,#ff2975 38%,#ff2ad4 62%,#00f5d4 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
     #capture-card.card-synth .c-bar { background: linear-gradient(90deg, #00f5d4, #ff2a85); box-shadow: 0 0 18px rgba(255,42,133,0.6); }
     #capture-card.card-synth .c-kicker { color: #00f5d4; }
     #capture-card.card-synth th { color: #ff7ab8; border-bottom: 1px solid rgba(0,245,212,0.4); }
     #capture-card.card-synth td { border-bottom: 1px solid rgba(255,255,255,0.08); }
 
-    #capture-card.card-grove { background: linear-gradient(165deg, #0e2f20 0%, #050f09 100%); color: #ecfdf5; border: 1px solid rgba(212,175,55,0.3); box-shadow: 0 30px 70px rgba(0,10,5,0.65), inset 0 1px 0 rgba(236,253,245,0.07); }
+    #capture-card.card-grove { --card-art: rgba(212,175,55,0.30); --card-art-strong: rgba(110,231,183,0.55); --card-row: rgba(110,231,183,0.05); background: linear-gradient(165deg, #0e2f20 0%, #050f09 100%); color: #ecfdf5; border: 1px solid rgba(212,175,55,0.3); box-shadow: 0 30px 70px rgba(0,10,5,0.65), inset 0 1px 0 rgba(236,253,245,0.07); }
     #capture-card.card-grove .c-title { background: linear-gradient(100deg,#ecfdf5 0%,#6ee7b7 30%,#d4af37 68%,#f5e08a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
     #capture-card.card-grove .c-bar { background: linear-gradient(90deg, #34d399, #d4af37); box-shadow: 0 0 18px rgba(212,175,55,0.4); }
     #capture-card.card-grove .c-kicker { color: #d4af37; }
@@ -619,7 +640,7 @@
   <!-- Decorative khatam star behind the hero -->
   <div class="bg-art" aria-hidden="true">
     <svg viewBox="0 0 100 100" fill="none">
-      <g stroke-width="0.4">
+      <g stroke-width="0.6">
         <rect x="22" y="22" width="56" height="56"/>
         <rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/>
         <circle cx="50" cy="50" r="27.5"/>
@@ -875,10 +896,13 @@
       </div>
 
       <div id="capture-card" class="card-mythic">
+        <i class="c-tick tl" aria-hidden="true"></i><i class="c-tick tr" aria-hidden="true"></i><i class="c-tick bl" aria-hidden="true"></i><i class="c-tick br" aria-hidden="true"></i>
+        <div class="c-watermark" aria-hidden="true"></div>
         <div class="c-kicker">FAST-NUCES Lahore · Fall 2026</div>
         <div class="c-title" id="card-heading">BDS-5A</div>
         <div class="c-sub" id="card-subheading">Total Enrolled: 14 Credit Hours</div>
         <div class="c-bar"></div>
+        <div class="c-band" aria-hidden="true"></div>
         <table id="card-table"></table>
         <div class="c-foot">Generated at <a class="card-foot-link" href="https://mythicheatsheet.netlify.app">mythicheatsheet.netlify.app</a></div>
       </div>
