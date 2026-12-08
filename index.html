@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Mythic Cheatsheet — instant section timetables, a custom multi-section routine builder, auto-filled exam date sheets and a free-room finder for FAST-NUCES Lahore (Fall 2026)." />
+  <meta name="description" content="Generate your Fall 2026 timetable and exam date sheet in one click — section search, a custom multi-section routine builder and an auto-filled date sheet." />
   <meta name="theme-color" content="#0a0e1a" />
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('mythic-theme')||'abyss'}catch(e){}</script>
-  <title>Mythic Cheatsheet — FAST-LHR Timetable & Exam Sheets</title>
+  <title>Mythic Cheatsheet — Timetable & Exam Sheets</title>
 
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" href="/favicon.png" />
@@ -538,7 +538,7 @@
     .segmented button.active { background: var(--segmented-active-bg); color: var(--segmented-active-text); box-shadow: var(--segmented-active-glow); }
 
     /* ── Capture card ───────────────────────────────────── */
-    #capture-card { position: relative; overflow: hidden; width: 100%; padding: 38px 34px 26px; border-radius: 18px; transition: all 0.25s; font-family: "Inter", sans-serif; }
+    #capture-card { position: relative; width: 100%; padding: 34px 34px 26px; border-radius: 20px; transition: all 0.25s; font-family: "Inter", sans-serif; }
     #capture-card > * { position: relative; z-index: 1; }
     #capture-card .c-kicker { text-align: center; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.65; margin-bottom: 12px; }
     #capture-card .c-title { font-family: var(--font-display); font-size: 2.3rem; font-weight: 700; letter-spacing: -0.03em; text-align: center; line-height: 1.08; }
@@ -547,17 +547,20 @@
     #capture-card table { width: 100%; border-collapse: collapse; }
     #capture-card th { text-align: left; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 11px 12px; }
     #capture-card td { padding: 10px 12px; font-size: 0.83rem; line-height: 1.4; }
-    #capture-card .c-foot { text-align: center; margin-top: 24px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; opacity: 0.7; text-transform: uppercase; }
 
     /* ── Card artwork: khatam watermark, lattice trim, corner ticks, row striping ── */
-    .c-watermark { position: absolute; right: -78px; bottom: -78px; width: 240px; height: 240px; z-index: 0; }
-    .c-watermark::before, .c-watermark::after { content: ""; position: absolute; inset: 0; border: 2.5px solid var(--card-art); border-radius: 17%; }
-    .c-watermark::after { transform: rotate(45deg); }
-    .c-tick { position: absolute; width: 26px; height: 26px; z-index: 2; border: 0 solid var(--card-art-strong); }
-    .c-tick.tl { top: 11px; left: 11px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 5px; }
-    .c-tick.tr { top: 11px; right: 11px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 5px; }
-    .c-tick.bl { bottom: 11px; left: 11px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 5px; }
-    .c-tick.br { bottom: 11px; right: 11px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 5px; }
+    /* Per-theme emblem art above the kicker */
+    .emblem { display: none; width: 98px; height: 98px; margin: -4px auto 2px; }
+    [data-theme="abyss"] .emblem-abyss,
+    [data-theme="parchment"] .emblem-parchment,
+    [data-theme="synthwave"] .emblem-synthwave,
+    [data-theme="grove"] .emblem-grove { display: block; }
+    /* Diamond nailhead studs straddling the frame corners */
+    .c-tick { position: absolute; width: 15px; height: 15px; z-index: 2; transform: rotate(45deg); background: var(--card-frame); border: 2px solid var(--card-frame-soft); border-radius: 4px; box-shadow: 0 0 14px var(--card-art-strong); }
+    .c-tick.tl { top: -8px; left: -8px; }
+    .c-tick.tr { top: -8px; right: -8px; }
+    .c-tick.bl { bottom: -8px; left: -8px; }
+    .c-tick.br { bottom: -8px; right: -8px; }
     .c-band {
       height: 15px; margin: 4px auto 2px; opacity: 0.9;
       -webkit-mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
@@ -569,28 +572,28 @@
     #capture-card tbody tr:nth-child(even) td { background: var(--card-row); }
 
 
-    #capture-card.card-mythic { --card-art: rgba(196,181,253,0.30); --card-art-strong: rgba(251,191,36,0.55); --card-row: rgba(165,180,252,0.055); background: linear-gradient(165deg, #171d38 0%, #0b1020 100%); color: #e8edf7; border: 1px solid rgba(196,181,253,0.28); box-shadow: 0 30px 70px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08); }
+    #capture-card.card-mythic { --card-art: rgba(196,181,253,0.30); --card-art-strong: rgba(251,191,36,0.55); --card-row: rgba(165,180,252,0.055); --card-frame: #fbbf24; --card-frame-soft: rgba(196,181,253,0.6); background: linear-gradient(165deg, #171d38 0%, #0b1020 100%); color: #e8edf7; border: 2px solid var(--card-frame); box-shadow: inset 0 0 0 5px rgba(8,12,25,0.55), inset 0 0 0 6.4px var(--card-frame-soft), 0 30px 70px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08); }
     #capture-card.card-mythic .c-title { background: linear-gradient(100deg,#fde68a,#fbbf24 30%,#d8b4fe 65%,#a78bfa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
     #capture-card.card-mythic .c-bar { background: linear-gradient(90deg, #fbbf24, #a78bfa); box-shadow: 0 0 18px rgba(167,139,250,0.5); }
     #capture-card.card-mythic .c-kicker { color: #c4b5fd; }
     #capture-card.card-mythic th { color: #a5b4fc; border-bottom: 1px solid rgba(165,180,252,0.35); }
     #capture-card.card-mythic td { border-bottom: 1px solid rgba(255,255,255,0.07); }
 
-    #capture-card.card-light { --card-art: rgba(28,25,23,0.22); --card-art-strong: rgba(185,28,28,0.6); --card-row: rgba(28,25,23,0.045); background: #fffdf4; color: #1c1917; border: 1.5px solid #1c1917; }
+    #capture-card.card-light { --card-art: rgba(28,25,23,0.22); --card-art-strong: rgba(185,28,28,0.6); --card-row: rgba(28,25,23,0.045); --card-frame: #1c1917; --card-frame-soft: #b91c1c; background: #fffdf4; color: #1c1917; border: 2px solid var(--card-frame); box-shadow: inset 0 0 0 5px #fffdf4, inset 0 0 0 6.4px var(--card-frame-soft), 0 22px 48px rgba(87,68,28,0.35); }
     #capture-card.card-light .c-title { color: #1c1917; font-family: "Fraunces", Georgia, serif; }
     #capture-card.card-light .c-bar { background: #b91c1c; }
     #capture-card.card-light .c-kicker { color: #b91c1c; }
     #capture-card.card-light th { color: #57534e; border-bottom: 2px solid #1c1917; }
     #capture-card.card-light td { border-bottom: 1px solid #eae4d1; }
 
-    #capture-card.card-synth { --card-art: rgba(0,245,212,0.28); --card-art-strong: rgba(255,42,133,0.6); --card-row: rgba(0,245,212,0.05); background: linear-gradient(165deg, #2d0845 0%, #12062b 100%); color: #f5edff; border: 1px solid rgba(0,245,212,0.3); box-shadow: 0 30px 70px rgba(6,0,24,0.65), inset 0 1px 0 rgba(255,255,255,0.08); }
+    #capture-card.card-synth { --card-art: rgba(0,245,212,0.28); --card-art-strong: rgba(255,42,133,0.6); --card-row: rgba(0,245,212,0.05); --card-frame: #00f5d4; --card-frame-soft: rgba(255,42,133,0.6); background: linear-gradient(165deg, #2d0845 0%, #12062b 100%); color: #f5edff; border: 2px solid var(--card-frame); box-shadow: inset 0 0 0 5px rgba(18,6,43,0.6), inset 0 0 0 6.4px var(--card-frame-soft), 0 30px 70px rgba(6,0,24,0.65), inset 0 1px 0 rgba(255,255,255,0.08); }
     #capture-card.card-synth .c-title { background: linear-gradient(100deg,#ffd319 0%,#ff2975 38%,#ff2ad4 62%,#00f5d4 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
     #capture-card.card-synth .c-bar { background: linear-gradient(90deg, #00f5d4, #ff2a85); box-shadow: 0 0 18px rgba(255,42,133,0.6); }
     #capture-card.card-synth .c-kicker { color: #00f5d4; }
     #capture-card.card-synth th { color: #ff7ab8; border-bottom: 1px solid rgba(0,245,212,0.4); }
     #capture-card.card-synth td { border-bottom: 1px solid rgba(255,255,255,0.08); }
 
-    #capture-card.card-grove { --card-art: rgba(212,175,55,0.30); --card-art-strong: rgba(110,231,183,0.55); --card-row: rgba(110,231,183,0.05); background: linear-gradient(165deg, #0e2f20 0%, #050f09 100%); color: #ecfdf5; border: 1px solid rgba(212,175,55,0.3); box-shadow: 0 30px 70px rgba(0,10,5,0.65), inset 0 1px 0 rgba(236,253,245,0.07); }
+    #capture-card.card-grove { --card-art: rgba(212,175,55,0.30); --card-art-strong: rgba(110,231,183,0.55); --card-row: rgba(110,231,183,0.05); --card-frame: #d4af37; --card-frame-soft: rgba(110,231,183,0.55); background: linear-gradient(165deg, #0e2f20 0%, #050f09 100%); color: #ecfdf5; border: 2px solid var(--card-frame); box-shadow: inset 0 0 0 5px rgba(5,15,9,0.55), inset 0 0 0 6.4px var(--card-frame-soft), 0 30px 70px rgba(0,10,5,0.65), inset 0 1px 0 rgba(236,253,245,0.07); }
     #capture-card.card-grove .c-title { background: linear-gradient(100deg,#ecfdf5 0%,#6ee7b7 30%,#d4af37 68%,#f5e08a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
     #capture-card.card-grove .c-bar { background: linear-gradient(90deg, #34d399, #d4af37); box-shadow: 0 0 18px rgba(212,175,55,0.4); }
     #capture-card.card-grove .c-kicker { color: #d4af37; }
@@ -602,7 +605,6 @@
     #capture-card.card-light .cr-badge { background: #f3efe0; color: #b91c1c; border-color: #d8d2bd; }
     #capture-card.card-synth .cr-badge { background: rgba(0,245,212,0.12); color: #00f5d4; border-color: rgba(0,245,212,0.35); }
     #capture-card.card-grove .cr-badge { background: rgba(212,175,55,0.12); color: #e7c86a; border-color: rgba(212,175,55,0.35); }
-    .card-foot-link { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
 
     .footer { text-align: center; font-size: 0.72rem; color: var(--faint); padding-top: 8px; line-height: 1.75; letter-spacing: 0.03em; }
 
@@ -694,18 +696,20 @@
     <!-- Top bar -->
     <header class="topbar">
       <a class="brand" href="/" aria-label="Mythic Cheatsheet home">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="url(#brandGrad)"/>
-          <path d="M17.6 6 9.5 17.2h5.2L13.4 26l8.6-11.4h-5.3L17.6 6Z" fill="#fff" fill-opacity="0.95"/>
+        <svg class="brand-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="30" height="30" rx="9" fill="#171d38" stroke="url(#brandGrad)" stroke-width="2.4"/>
+          <rect x="10.5" y="10.5" width="13" height="13" stroke="#fbbf24" stroke-width="2"/>
+          <rect x="10.5" y="10.5" width="13" height="13" stroke="#a78bfa" stroke-width="2" transform="rotate(45 17 17)"/>
+          <circle cx="17" cy="17" r="2.2" fill="#fbbf24"/>
           <defs>
-            <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32">
+            <linearGradient id="brandGrad" x1="2" y1="2" x2="32" y2="32">
               <stop stop-color="#fbbf24"/><stop offset="1" stop-color="#a78bfa"/>
             </linearGradient>
           </defs>
         </svg>
         <span>
           <span class="brand-name">Mythic Cheatsheet</span><br />
-          <span class="brand-tag">FAST-NUCES Lahore</span>
+          <span class="brand-tag">Fall 2026 · Personal planner</span>
         </span>
       </a>
       <div class="topbar-right">
@@ -715,13 +719,12 @@
           <button class="swatch" data-set-theme="synthwave" onclick="setTheme('synthwave')" title="Synthwave Grid — retro chrome" aria-label="Synthwave Grid theme"><span class="sw sw-synthwave"></span></button>
           <button class="swatch" data-set-theme="grove" onclick="setTheme('grove')" title="Emerald Grove — brass &amp; botanical" aria-label="Emerald Grove theme"><span class="sw sw-grove"></span></button>
         </div>
-        <a href="https://mythicheatsheet.netlify.app">mythicheatsheet.netlify.app</a>
       </div>
     </header>
 
     <!-- Hero -->
     <section class="hero">
-      <span class="eyebrow"><span class="dot"></span>Fall 2026 · Official FAST Data</span>
+      <span class="eyebrow"><span class="dot"></span>Fall 2026 · Timetable &amp; Exam Sheets</span>
       <h1>Your timetable &amp; exam sheet,<br /><span class="accent">sorted in one click.</span></h1>
       <p class="lede">Pick your section and get your routine instantly — or build a custom one across sections and auto-fill your exam date sheet straight from your timetable.</p>
 
@@ -896,21 +899,85 @@
       </div>
 
       <div id="capture-card" class="card-mythic">
+        <svg class="emblem emblem-abyss" viewBox="0 0 120 120" aria-hidden="true">
+          <ellipse cx="60" cy="109" rx="34" ry="3.4" fill="#000" opacity="0.32"/>
+          <path d="M60 3c-9 7-12.5 15.5-7.5 22.5 3-6 5.2-9.6 7.5-14.5 2.3 4.9 4.5 8.5 7.5 14.5C72.5 18.5 69 10 60 3z" fill="#fbbf24"/>
+          <path d="M33 56a27 27 0 0 1 54 0v9H33z" fill="#c7cbdb"/>
+          <path d="M33 56a27 27 0 0 1 54 0v4H33z" fill="#eef1f8" opacity="0.55"/>
+          <rect x="41" y="52.5" width="38" height="6" rx="3" fill="#171d38"/>
+          <circle cx="60" cy="55.5" r="1.15" fill="#fbbf24"/>
+          <rect x="51.5" y="68" width="17" height="5" fill="#8b93b8"/>
+          <circle cx="27" cy="86" r="6" fill="#c7cbdb"/><circle cx="93" cy="86" r="6" fill="#c7cbdb"/>
+          <path d="M25 106c3.5-21 16-29 35-29s31.5 8 35 29z" fill="#8b93b8"/>
+          <path d="M25 106c3.5-21 16-29 35-29v29z" fill="#aab1d2" opacity="0.65"/>
+          <circle cx="60" cy="94" r="4.6" fill="#fbbf24"/><circle cx="60" cy="94" r="2.1" fill="#f59e0b"/>
+          <g transform="rotate(22 88 58)">
+            <path d="M88 9l4.2 5.4V46L88 51.4 83.8 46V14.4z" fill="#eef1f8"/>
+            <rect x="77.5" y="49" width="21" height="4.6" rx="2.3" fill="#fbbf24"/>
+            <rect x="85.6" y="53.6" width="4.8" height="12" fill="#3a2c10"/>
+            <circle cx="88" cy="68.6" r="2.7" fill="#fbbf24"/>
+          </g>
+        </svg>
+        <svg class="emblem emblem-parchment" viewBox="0 0 120 120" aria-hidden="true">
+          <ellipse cx="60" cy="110" rx="36" ry="3.4" fill="#1c1917" opacity="0.18"/>
+          <circle cx="24" cy="103" r="2" fill="#0f766e"/><circle cx="96" cy="103" r="2" fill="#0f766e"/>
+          <path d="M60 34 L88 106 L32 106 Z" fill="#b91c1c"/>
+          <path d="M60 34 L73 106 L47 106 Z" fill="#9f1a1a" opacity="0.85"/>
+          <path d="M38.5 96 L81.5 96 L85 103 L35 103 Z" fill="#0f766e"/>
+          <rect x="51" y="57" width="18" height="4.4" fill="#e3b93f"/>
+          <circle cx="60" cy="23" r="11.6" fill="#f6cfa6"/>
+          <path d="M48.4 22.5a11.6 11.6 0 0 1 23.2 0l-1.9 2.6a13.5 13.5 0 0 0-19.4 0z" fill="#3f2d20"/>
+          <circle cx="60" cy="8.2" r="5.2" fill="#3f2d20"/>
+          <path d="M49.5 13.5 L53.8 5 L58.6 11.6 L60.2 3.4 L61.8 11.6 L66.2 5 L70.5 13.5 Z" fill="#e3b93f"/>
+          <circle cx="55.4" cy="23.5" r="1.15" fill="#1c1917"/><circle cx="64.6" cy="23.5" r="1.15" fill="#1c1917"/>
+          <path d="M56.6 27.6 Q60 29.9 63.4 27.6" stroke="#1c1917" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <circle cx="51.2" cy="26.4" r="1.5" fill="#e07856" opacity="0.55"/><circle cx="68.8" cy="26.4" r="1.5" fill="#e07856" opacity="0.55"/>
+        </svg>
+        <svg class="emblem emblem-synthwave" viewBox="0 0 120 120" aria-hidden="true">
+          <ellipse cx="60" cy="112" rx="36" ry="2.6" fill="none" stroke="#ff2a85" stroke-width="1.6" opacity="0.7"/>
+          <line x1="60" y1="6" x2="60" y2="17" stroke="#00f5d4" stroke-width="2"/>
+          <circle cx="60" cy="5" r="3.4" fill="#ff2a85"/><circle cx="60" cy="5" r="6.5" fill="#ff2a85" opacity="0.35"/>
+          <rect x="29" y="18" width="62" height="40" rx="11" fill="#241245" stroke="#00f5d4" stroke-width="2"/>
+          <rect x="38" y="29" width="44" height="16" rx="8" fill="#0f021f"/>
+          <rect x="45" y="34.5" width="7.5" height="5.5" rx="2.6" fill="#ff2a85"/>
+          <rect x="67.5" y="34.5" width="7.5" height="5.5" rx="2.6" fill="#ff2a85"/>
+          <line x1="52" y1="52" x2="68" y2="52" stroke="#00f5d4" stroke-width="1.6" opacity="0.75"/>
+          <rect x="52" y="58" width="16" height="4.5" fill="#00f5d4" opacity="0.85"/>
+          <rect x="33" y="63" width="54" height="38" rx="10" fill="#2a0f4d" stroke="#00f5d4" stroke-width="1.6"/>
+          <circle cx="60" cy="81" r="7.4" fill="none" stroke="#00f5d4" stroke-width="2"/><circle cx="60" cy="81" r="2.6" fill="#ff2a85"/>
+          <circle cx="42" cy="70" r="1.7" fill="#ff2a85"/><circle cx="78" cy="70" r="1.7" fill="#00f5d4"/>
+          <rect x="24" y="67" width="7" height="22" rx="3.5" fill="#241245" stroke="#00f5d4" stroke-width="1.3"/>
+          <rect x="89" y="67" width="7" height="22" rx="3.5" fill="#241245" stroke="#00f5d4" stroke-width="1.3"/>
+          <rect x="45" y="101" width="8.5" height="9" fill="#241245" stroke="#00f5d4" stroke-width="1.3"/>
+          <rect x="66.5" y="101" width="8.5" height="9" fill="#241245" stroke="#00f5d4" stroke-width="1.3"/>
+        </svg>
         <i class="c-tick tl" aria-hidden="true"></i><i class="c-tick tr" aria-hidden="true"></i><i class="c-tick bl" aria-hidden="true"></i><i class="c-tick br" aria-hidden="true"></i>
-        <div class="c-watermark" aria-hidden="true"></div>
-        <div class="c-kicker">FAST-NUCES Lahore · Fall 2026</div>
+        <svg class="emblem emblem-grove" viewBox="0 0 120 120" aria-hidden="true">
+          <ellipse cx="60" cy="110" rx="37" ry="3.4" fill="#000" opacity="0.32"/>
+          <path d="M17 46 L26 72 L8 72 Z" fill="#0f3a24"/><rect x="15" y="70" width="4.4" height="8" fill="#0f3a24"/>
+          <path d="M101 56 L108 76 L94 76 Z" fill="#0f3a24"/><rect x="99.4" y="74" width="3.6" height="7" fill="#0f3a24"/>
+          <path d="M31 88 C19 86 10 93 6 100 C19 99.5 28 97.5 37 94 Z" fill="#2ea37c"/>
+          <ellipse cx="58" cy="88" rx="27" ry="14" fill="#2ea37c"/>
+          <ellipse cx="58" cy="93" rx="19" ry="8.5" fill="#6ee7b7" opacity="0.8"/>
+          <path d="M75 82 C78 62 74 46 66 35 L74.5 30.5 C85 43.5 89.5 63 88 84 Z" fill="#2ea37c"/>
+          <ellipse cx="65.5" cy="28.5" rx="8.6" ry="6.2" fill="#34d399" transform="rotate(-14 65.5 28.5)"/>
+          <circle cx="68.6" cy="27.2" r="1.15" fill="#04120c"/>
+          <path d="M61.4 30.6 Q64 32.4 66.6 31.2" stroke="#04120c" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+          <rect x="38" y="97" width="6.5" height="12" rx="3" fill="#1f7a54"/><rect x="52" y="99" width="6.5" height="11" rx="3" fill="#1f7a54"/><rect x="66" y="99" width="6.5" height="11" rx="3" fill="#1f7a54"/><rect x="79" y="97" width="6.5" height="12" rx="3" fill="#1f7a54"/>
+          <circle cx="48" cy="79.5" r="1.8" fill="#d4af37"/><circle cx="58" cy="75.5" r="1.5" fill="#d4af37"/><circle cx="68" cy="79.5" r="1.8" fill="#d4af37"/>
+        </svg>
+        <div class="c-kicker">Fall 2026</div>
         <div class="c-title" id="card-heading">BDS-5A</div>
         <div class="c-sub" id="card-subheading">Total Enrolled: 14 Credit Hours</div>
         <div class="c-bar"></div>
         <div class="c-band" aria-hidden="true"></div>
         <table id="card-table"></table>
-        <div class="c-foot">Generated at <a class="card-foot-link" href="https://mythicheatsheet.netlify.app">mythicheatsheet.netlify.app</a></div>
       </div>
     </div>
 
     <footer class="footer">
-      Mythic Cheatsheet — FAST-NUCES Lahore · Built for students<br />
-      Data is refreshed automatically from the official timetable and date sheet.
+      Mythic Cheatsheet · Built for students<br />
+      Data refreshes automatically from the published timetable and date sheet.
     </footer>
   </div>
 
