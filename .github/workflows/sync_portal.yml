@@ -48,6 +48,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          # Note: update_site.py always stamps a fresh lastUpdated, so a
+          # successful build ALWAYS produces a diff and is committed — the
+          # site’s LAST UPDATED stamp refreshes on every workflow run.
           git add data.js
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update portal data ($DS_LATEST) [skip ci]"

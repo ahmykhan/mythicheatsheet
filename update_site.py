@@ -90,16 +90,18 @@ def parse_timetable(tt_path):
         sys.exit(2)
     return entries
 
-def detect_exam_type(banner):
-    """Derive the exam period label from the datesheet banner, e.g.
-    'FALL 2026 FINAL EXAMS', 'MIDTERM-I', 'MIDTERM II' -> normalized label."""
-    u = clean(banner).upper()
+def detect_exam_type(banner, filename=""):
+    """Derive the exam period label from the datesheet banner/filename, e.g.
+    'FALL 2026 FINAL EXAMS', 'MIDTERM-I', 'MID TERM 2' -> normalized label.
+    Falls back to the raw banner text (or 'EXAMS') when nothing matches."""
+    u = clean(f"{banner} {filename}").upper()
     compact = re.sub(r"[^A-Z0-9]", "", u)
     if "FINAL" in compact:
         return "FINAL EXAMS"
-    if "MIDTERMII" in compact or "MIDTERM2" in compact or "MID2" in compact:
+    # MIDTERM-II tokens first: "MIDTERMI" is a substring of "MIDTERMII".
+    if any(tok in compact for tok in ("MIDTERMII", "MIDTERM2", "MID2", "MIDII")):
         return "MIDTERM-II"
-    if "MIDTERMI" in compact or "MIDTERM1" in compact or "MID1" in compact:
+    if any(tok in compact for tok in ("MIDTERMI", "MIDTERM1", "MID1", "MIDI")):
         return "MIDTERM-I"
     # Unknown banner: keep the raw banner text rather than a stale hardcoded label.
     return clean(banner) or "EXAMS"
@@ -108,7 +110,7 @@ def parse_datesheet(ds_path):
     wb = openpyxl.load_workbook(ds_path, data_only=True)
     ws = wb.active
     banner = clean(ws.cell(1, 1).value)
-    exam_type = detect_exam_type(banner)
+    exam_type = detect_exam_type(banner, Path(ds_path).name)
     header_row = 3
     for r in range(1, 8):
         if any(":" in clean(ws.cell(r, c).value) for c in range(1, ws.max_column + 1)):
