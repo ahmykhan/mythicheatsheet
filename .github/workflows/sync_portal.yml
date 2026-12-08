@@ -1,0 +1,58 @@
+name: Sync Timetable & Datesheet
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"   # Every 2 hours (UTC), even when your PC is off
+  workflow_dispatch:          # Lets you trigger a run anytime from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-portal
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 openpyxl
+
+      - name: Fetch latest timetable and Gmail datesheet
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PW: ${{ secrets.GMAIL_APP_PW }}
+        run: python .github/scripts/fetch_sources.py
+
+      - name: Rebuild data.js and push if changed
+        run: |
+          TT_LATEST=$(ls -t tt_*.xlsx 2>/dev/null | head -n 1)
+          DS_LATEST=$(ls -t ds_*.xlsx 2>/dev/null | head -n 1)
+
+          if [ -z "$TT_LATEST" ] || [ -z "$DS_LATEST" ]; then
+            echo "::warning::Missing timetable or datesheet .xlsx; skipping build. (tt='$TT_LATEST', ds='$DS_LATEST')"
+            exit 0
+          fi
+
+          python update_site.py "$TT_LATEST" "$DS_LATEST"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update portal data ($DS_LATEST) [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No changes detected in data.js."
+          fi

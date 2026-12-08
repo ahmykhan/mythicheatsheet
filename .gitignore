@@ -1,0 +1,8 @@
+# Raw downloaded files from the sync workflow — never commit these
+tt_*.xlsx
+ds_*.xlsx
+
+# Local secrets / noise
+.env
+__pycache__/
+*.pyc
