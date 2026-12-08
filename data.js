@@ -1,9 +1,9 @@
 window.TIMETABLE_DATA = {
   "meta": {
     "site": "mythicheatsheet.netlify.app",
-    "lastUpdated": "08 DECEMBER 2026 06:50 PM",
+    "lastUpdated": "08 DECEMBER 2026 02:56 PM",
     "version": "Fall 2026 FSC v1.1.5",
-    "examType": "MIDTERM-II",
+    "examType": "COMPLETE DATE SHEET",
     "count": 730,
     "examCount": 282
   },
