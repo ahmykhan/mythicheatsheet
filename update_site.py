@@ -2,8 +2,12 @@
 Admin Updater for mythicheatsheet.netlify.app
 Usage:
     python update_site.py [timetable.xlsx] [datesheet.xlsx]
+
+Paths can also come from the TT_FILE / DS_FILE environment variables.
+Exits with a non-zero code if no valid rows are parsed, so a broken
+upload never wipes data.js.
 """
-import json, re, sys
+import json, os, re, sys
 from datetime import datetime
 from pathlib import Path
 import openpyxl
@@ -44,9 +48,11 @@ def infer_credits(raw_cr, code, title, duration):
 def parse_timetable(tt_path):
     wb = openpyxl.load_workbook(tt_path, data_only=True)
     entries = []
+    matched_sheets = 0
     for dept in DEPT_ORDER:
         if dept not in wb.sheetnames:
             continue
+        matched_sheets += 1
         ws = wb[dept]
         for r in range(3, ws.max_row + 1):
             code = clean(ws.cell(r, 1).value)
@@ -79,14 +85,30 @@ def parse_timetable(tt_path):
                         "credits": credits,
                         "duration": int(duration)
                     })
+    if matched_sheets == 0:
+        print(f"ERROR: No department sheets ({', '.join(DEPT_ORDER)}) found in {tt_path}.", file=sys.stderr)
+        sys.exit(2)
     return entries
+
+def detect_exam_type(banner):
+    """Derive the exam period label from the datesheet banner, e.g.
+    'FALL 2026 FINAL EXAMS', 'MIDTERM-I', 'MIDTERM II' -> normalized label."""
+    u = clean(banner).upper()
+    compact = re.sub(r"[^A-Z0-9]", "", u)
+    if "FINAL" in compact:
+        return "FINAL EXAMS"
+    if "MIDTERMII" in compact or "MIDTERM2" in compact or "MID2" in compact:
+        return "MIDTERM-II"
+    if "MIDTERMI" in compact or "MIDTERM1" in compact or "MID1" in compact:
+        return "MIDTERM-I"
+    # Unknown banner: keep the raw banner text rather than a stale hardcoded label.
+    return clean(banner) or "EXAMS"
 
 def parse_datesheet(ds_path):
     wb = openpyxl.load_workbook(ds_path, data_only=True)
     ws = wb.active
-    banner = clean(ws.cell(1, 1).value) or "MIDTERM-II"
-    exam_type = "MIDTERM-I" if "MIDTERM-I " in banner.upper() or banner.upper().endswith("MIDTERM-I") else (
-                "FINAL EXAMS" if "FINAL" in banner.upper() else "MIDTERM-II")
+    banner = clean(ws.cell(1, 1).value)
+    exam_type = detect_exam_type(banner)
     header_row = 3
     for r in range(1, 8):
         if any(":" in clean(ws.cell(r, c).value) for c in range(1, ws.max_column + 1)):
@@ -107,26 +129,49 @@ def parse_datesheet(ds_path):
             if code and name:
                 exams.append({"date": cur_date, "day": cur_day, "slot": slot_str, "code": code, "course": name})
     return exam_type, exams
-def validate_workbook(wb, required_sheets, min_rows=10):
-    """Ensures the admin uploaded a real FAST file, not a random or corrupted document."""
-    for sheet in required_sheets:
-        if sheet not in wb.sheetnames:
-            raise ValueError(f"CRITICAL ERROR: Missing expected sheet '{sheet}'. Did you upload the wrong file?")
-        ws = wb[sheet]
-        if ws.max_row < min_rows:
-            raise ValueError(f"CRITICAL ERROR: Sheet '{sheet}' only has {ws.max_row} rows. The file appears incomplete.")
-    print("✓ Workbook schema validated successfully.")
+
+def resolve_arg(argv_index, env_var, fallback_glob=None):
+    if len(sys.argv) > argv_index:
+        return Path(sys.argv[argv_index])
+    env_val = os.getenv(env_var)
+    if env_val:
+        return Path(env_val)
+    if fallback_glob:
+        matches = sorted(ROOT.glob(fallback_glob), key=lambda p: p.stat().st_mtime, reverse=True)
+        if matches:
+            return matches[0]
+    return None
+
 if __name__ == "__main__":
-    tt_file = Path(sys.argv[1]) if len(sys.argv) > 1 else next(ROOT.glob("*TT*.xlsx"))
-    ds_file = Path(sys.argv[2]) if len(sys.argv) > 2 else next(ROOT.glob("*date*sheet*.xlsx"))
+    tt_file = resolve_arg(1, "TT_FILE", "*TT*.xlsx")
+    ds_file = resolve_arg(2, "DS_FILE", "*date*sheet*.xlsx")
+    if not tt_file or not ds_file:
+        print("ERROR: Provide timetable and datesheet paths, e.g. `python update_site.py timetable.xlsx datesheet.xlsx` (or set TT_FILE / DS_FILE).", file=sys.stderr)
+        sys.exit(2)
+    if not Path(tt_file).is_file():
+        print(f"ERROR: Timetable file not found: {tt_file}", file=sys.stderr)
+        sys.exit(2)
+    if not Path(ds_file).is_file():
+        print(f"ERROR: Datesheet file not found: {ds_file}", file=sys.stderr)
+        sys.exit(2)
+
     entries = parse_timetable(tt_file)
     exam_type, exams = parse_datesheet(ds_file)
+
+    # Safety guard: never overwrite data.js with an empty/broken parse.
+    if not entries:
+        print("ERROR: Parsed 0 timetable entries. The file does not match the expected layout; data.js left untouched.", file=sys.stderr)
+        sys.exit(1)
+    if not exams:
+        print("ERROR: Parsed 0 exam rows from the datesheet. The file does not match the expected layout; data.js left untouched.", file=sys.stderr)
+        sys.exit(1)
+
     now_str = datetime.now().strftime("%d %B %Y %I:%M %p").upper()
-    v_match = re.search(r"v(\d+(?:\.\d+)*)", tt_file.name, re.I)
+    v_match = re.search(r"v(\d+(?:\.\d+)*)", Path(tt_file).name, re.I)
     meta = {
         "site": "mythicheatsheet.netlify.app",
         "lastUpdated": now_str,
-        "version": f"Fall 2026 FSC v{v_match.group(1) if v_match else '1.1.5'}",
+        "version": f"Fall 2026 FSC v{v_match.group(1)}" if v_match else "Fall 2026 FSC",
         "examType": exam_type,
         "count": len(entries),
         "examCount": len(exams)
@@ -134,4 +179,3 @@ if __name__ == "__main__":
     payload = f"window.TIMETABLE_DATA = {json.dumps({'meta': meta, 'entries': entries, 'exams': exams}, indent=2)};\n"
     (ROOT / "data.js").write_text(payload, encoding="utf-8")
     print(f"Updated data.js -> {len(entries)} classes, {len(exams)} exams ({exam_type}) @ {now_str}")
-    
