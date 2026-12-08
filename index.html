@@ -241,13 +241,13 @@
     <section class="hero-box">
       <h1 class="hero-title">MYTHIC FAST-LHR PORTAL</h1>
       <div class="hero-meta">
-        LAST UPDATED: <span id="meta-updated">26 OCTOBER 2026 03:55 AM</span><br />
-        VERSION: <span id="meta-version">FALL 2026 FSC V1.1.5</span>
+        LAST UPDATED: <span id="meta-updated">—</span><br />
+        VERSION: <span id="meta-version">—</span>
       </div>
       <div class="hero-pill">
         <span>✨ Smart Credit Hours</span> •
         <span>⚡ 1-Click Exam Auto-Fill</span> •
-        <span id="meta-exam-badge">💀 MIDTERM-II ACTIVE</span>
+        <span id="meta-exam-badge">💀 EXAMS</span>
       </div>
     </section>
 
@@ -261,7 +261,7 @@
         <p>Mix Sections →</p>
       </div>
       <div class="mode-card" id="tab-exams" onclick="switchMode('exams')">
-        <h3 id="card-exam-title">💀 Mid-II DateSheet</h3>
+        <h3 id="card-exam-title">💀 Exam DateSheet</h3>
         <p>Auto-Fill Exams →</p>
       </div>
       <div class="mode-card" id="tab-rooms" onclick="switchMode('rooms')">
@@ -311,7 +311,7 @@
     <section id="panel-exams" class="studio-panel" style="display: none;">
       <div class="panel-header">
         <div>
-          <h2 id="exam-creator-heading">MIDTERM-II TIME TABLE CREATOR</h2>
+          <h2 id="exam-creator-heading">EXAM TIME TABLE CREATOR</h2>
           <p style="font-size: 0.74rem; color: var(--muted); margin-top: 2px;">Select up to 9 courses by code/title or auto-fill directly from your timetable</p>
         </div>
         <button class="btn-secondary" onclick="autoFillExamsFromTimetable()">⚡ Auto-Fill From TimeTable</button>
@@ -609,7 +609,7 @@
       }
       if (!picked.length) return alert('Select course codes or click Auto-Fill!');
       const matched = EXAMS.filter(e => picked.includes(e.code));
-      const title = RAW.meta?.examType || 'MIDTERM-II';
+      const title = RAW.meta?.examType || 'EXAMS';
       document.getElementById('card-heading').textContent = `${title} DATE SHEET`;
       document.getElementById('card-subheading').textContent = `(${matched.length} Exams Selected • ${RAW.meta?.version || 'Fall 2026'})`;
 
@@ -649,10 +649,12 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       if (RAW.meta?.lastUpdated) document.getElementById('meta-updated').textContent = RAW.meta.lastUpdated;
+      if (RAW.meta?.version) document.getElementById('meta-version').textContent = String(RAW.meta.version).toUpperCase();
       if (RAW.meta?.examType) {
-        document.getElementById('meta-exam-badge').textContent = `💀 ${RAW.meta.examType} ACTIVE`;
-        document.getElementById('card-exam-title').textContent = `💀 ${RAW.meta.examType}`;
-        document.getElementById('exam-creator-heading').textContent = `${RAW.meta.examType} TIME TABLE CREATOR`;
+        const examTitle = String(RAW.meta.examType).toUpperCase();
+        document.getElementById('meta-exam-badge').textContent = `💀 ${examTitle} ACTIVE`;
+        document.getElementById('card-exam-title').textContent = `💀 ${examTitle} DateSheet`;
+        document.getElementById('exam-creator-heading').textContent = `${examTitle} TIME TABLE CREATOR`;
       }
       const secs = [...new Set(TT.flatMap(e => secTokens(e.section)))].sort();
       document.getElementById('sec-datalist').innerHTML = secs.map(s => `<option value="${s}"></option>`).join('');
