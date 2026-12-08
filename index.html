@@ -1,419 +1,507 @@
 <!DOCTYPE html>
-<html lang="en" data-world="abyss">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MYTHIC CHEATSHEET • FAST-LHR Portal</title>
-  
-  <!-- Browser Tab Logo (Favicon) -->
+  <meta name="description" content="Mythic Cheatsheet — instant section timetables, a custom multi-section routine builder, auto-filled exam date sheets and a free-room finder for FAST-NUCES Lahore (Fall 2026)." />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Mythic Cheatsheet — FAST-LHR Timetable & Exam Sheets</title>
+
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  
-  <!-- If using a PNG instead of ICO, use this line: -->
-  <!-- <link rel="icon" type="image/png" href="/favicon.png" /> -->
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MYTHIC CHEATSHEET • FAST-LHR Portal</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
   <style>
-    :root, [data-world="abyss"] {
-      --bg-base: #06070b;
-      --bg-grad: radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.14), transparent 45%),
-                 radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.16), transparent 50%),
-                 #06070b;
-      --surface: rgba(14, 17, 26, 0.75);
-      --surface-solid: #0e111a;
-      --border: rgba(212, 175, 55, 0.28);
-      --accent: #f59e0b;
-      --accent-2: #a855f7;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      --radius: 16px;
-    }
-
-    [data-world="synthwave"] {
-      --bg-base: #090214;
-      --bg-grad: linear-gradient(180deg, #090214 0%, #1a0633 60%, #2d0845 100%);
-      --surface: rgba(22, 7, 42, 0.78);
-      --surface-solid: #16072a;
-      --border: rgba(0, 245, 212, 0.38);
-      --accent: #00f5d4;
-      --accent-2: #ff2a85;
-      --text: #ffffff;
-      --muted: #cbd5e1;
-      --card-shadow: 0 0 35px rgba(255, 42, 133, 0.25);
-      --radius: 14px;
-    }
-
-    [data-world="botanical"] {
-      --bg-base: #04110b;
-      --bg-grad: radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.18), transparent 50%),
-                 radial-gradient(circle at 10% 80%, rgba(234, 179, 8, 0.12), transparent 50%),
-                 #04110b;
-      --surface: rgba(8, 28, 20, 0.78);
-      --surface-solid: #081c14;
-      --border: rgba(52, 211, 153, 0.3);
-      --accent: #34d399;
-      --accent-2: #fbbf24;
-      --text: #ecfdf5;
-      --muted: #6ee7b7;
-      --card-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
-      --radius: 18px;
-    }
-
-    [data-world="brutalist"] {
-      --bg-base: #f4f1ea;
-      --bg-grad: linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px),
-                 linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px),
-                 #f4f1ea;
+    :root {
+      --bg: #f6f7f9;
       --surface: #ffffff;
-      --surface-solid: #ffffff;
-      --border: #0f172a;
-      --accent: #ff4d00;
-      --accent-2: #2563eb;
-      --text: #0f172a;
-      --muted: #475569;
-      --card-shadow: 6px 6px 0px #0f172a;
-      --radius: 6px;
+      --surface-2: #fafbfc;
+      --border: #e5e7eb;
+      --border-strong: #d6d9de;
+      --text: #111827;
+      --muted: #6b7280;
+      --faint: #9ca3af;
+      --primary: #4f46e5;
+      --primary-strong: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-ring: rgba(79, 70, 229, 0.16);
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 16px rgba(16, 24, 40, 0.06);
+      --shadow-md: 0 2px 4px rgba(16, 24, 40, 0.06), 0 16px 40px rgba(16, 24, 40, 0.10);
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg-grad);
+      background:
+        radial-gradient(circle, #e2e5ea 1px, transparent 1px) 0 0 / 22px 22px,
+        var(--bg);
       color: var(--text);
+      font-family: var(--font);
       min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    [data-world="brutalist"] body { background-size: 28px 28px, 28px 28px, 100% 100%; }
+    ::selection { background: var(--primary-soft); }
+    :focus-visible { outline: none; box-shadow: 0 0 0 3px var(--primary-ring); border-radius: 6px; }
 
-    #bg-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
-    .floating-orb { position: fixed; border-radius: 50%; filter: blur(75px); pointer-events: none; z-index: 0; opacity: 0.35; }
-    .orb-1 { width: 360px; height: 360px; background: var(--accent); top: -80px; left: -80px; }
-    .orb-2 { width: 420px; height: 420px; background: var(--accent-2); bottom: -120px; right: -100px; }
-    [data-world="brutalist"] .floating-orb { display: none; }
+    .app-shell { position: relative; max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; display: flex; flex-direction: column; gap: 22px; }
 
-    .app-shell { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 28px 18px 60px; display: flex; flex-direction: column; gap: 20px; }
+    /* ── Top bar ─────────────────────────────────────────── */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      margin: 0 -20px; padding: 0 20px;
+      height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+    .brand-mark { width: 32px; height: 32px; flex: 0 0 32px; }
+    .brand-name { font-size: 0.92rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+    .brand-tag { font-size: 0.68rem; font-weight: 500; color: var(--muted); }
+    .topbar-right { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--muted); }
+    .topbar-right a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-strong); padding-bottom: 1px; }
+    .topbar-right a:hover { color: var(--primary); border-color: var(--primary); }
 
-    .top-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 12px 18px; background: var(--surface); backdrop-filter: blur(16px);
-      border: 1.5px solid var(--border); border-radius: var(--radius); box-shadow: var(--card-shadow);
+    /* ── Hero ────────────────────────────────────────────── */
+    .hero { text-align: center; padding: 56px 16px 8px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+      padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
     }
-    .brand-badge { display: flex; align-items: center; gap: 10px; }
-    .mythic-cube {
-      width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 15px;
+    .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.15rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; color: var(--text);
+      max-width: 820px;
     }
-    .world-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .world-pill {
-      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: transparent;
-      color: var(--muted); font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.18s;
-    }
-    .world-pill.active, .world-pill:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+    .hero h1 .accent { color: var(--primary); }
+    .lede { font-size: 1rem; line-height: 1.6; color: var(--muted); max-width: 560px; font-weight: 400; }
 
-    .hero-box {
-      text-align: center; padding: 26px 20px; background: var(--surface); backdrop-filter: blur(16px);
-      border: 1.5px solid var(--border); border-radius: var(--radius); box-shadow: var(--card-shadow);
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); overflow: hidden; width: min(760px, 100%);
     }
-    .hero-title {
-      font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 900; letter-spacing: -0.03em;
-      background: linear-gradient(135deg, var(--accent) 0%, #ffffff 50%, var(--accent-2) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    [data-world="brutalist"] .hero-title { background: none; -webkit-text-fill-color: var(--text); }
-    .hero-meta { margin-top: 8px; font-size: 0.76rem; font-weight: 700; color: var(--muted); line-height: 1.5; }
-    .hero-pill {
-      display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 5px 14px;
-      border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.04);
-      font-size: 0.75rem; font-weight: 800; color: var(--accent);
-    }
+    .stat { padding: 14px 18px; text-align: center; display: flex; flex-direction: column; gap: 5px; }
+    .stat + .stat { border-left: 1px solid var(--border); }
+    .stat-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+    .stat-value { font-size: 0.8rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .stat-value.exam { color: var(--primary-strong); }
 
-    .mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    @media (max-width: 780px) { .mode-grid { grid-template-columns: repeat(2, 1fr); } }
-    .mode-card {
-      background: var(--surface); backdrop-filter: blur(14px); border: 1.5px solid var(--border);
-      border-radius: var(--radius); padding: 16px 14px; text-align: center; cursor: pointer;
-      box-shadow: var(--card-shadow); transition: transform 0.18s, border-color 0.18s;
+    /* ── Mode tabs ───────────────────────────────────────── */
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      background: #eceef1; border: 1px solid var(--border); padding: 6px; border-radius: 16px;
     }
-    .mode-card:hover, .mode-card.active { transform: translateY(-3px); border-color: var(--accent); }
-    .mode-card.active { background: linear-gradient(145deg, rgba(245, 158, 11, 0.15), rgba(168, 85, 247, 0.12)); }
-    .mode-card h3 { font-size: 0.92rem; font-weight: 800; color: var(--text); }
-    .mode-card p { font-size: 0.72rem; color: var(--accent); margin-top: 4px; font-weight: 700; }
-
-    .studio-panel {
-      background: var(--surface); backdrop-filter: blur(16px); border: 1.5px solid var(--border);
-      border-radius: var(--radius); padding: 22px; box-shadow: var(--card-shadow);
-      display: flex; flex-direction: column; gap: 16px;
+    .tab {
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      height: 46px; border: none; border-radius: 11px; background: transparent; color: var(--muted);
+      font: 600 0.82rem var(--font); cursor: pointer; transition: all 0.18s ease; padding: 0 10px;
     }
-    .panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .panel-header h2 { font-size: 1.15rem; font-weight: 900; }
+    .tab svg { flex: 0 0 auto; opacity: 0.75; transition: opacity 0.18s; }
+    .tab:hover { color: var(--text); }
+    .tab.active { background: var(--surface); color: var(--primary-strong); box-shadow: var(--shadow-sm); }
+    .tab.active svg { opacity: 1; stroke: var(--primary); }
+    .tab small { display: block; font-size: 0.62rem; font-weight: 500; color: var(--faint); margin-top: 1px; }
 
-    input[type="text"], select {
-      width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--border);
-      background: var(--surface-solid); color: var(--text); font-size: 0.9rem; font-weight: 600; outline: none;
+    /* ── Panels ──────────────────────────────────────────── */
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); padding: 22px 24px; display: flex; flex-direction: column; gap: 16px;
     }
-    input[type="text"]:focus, select:focus { border-color: var(--accent); }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .panel-header h2 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; }
+    .panel-header .sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; font-weight: 400; }
 
+    .field-label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 7px; }
+
+    .search-wrap { position: relative; }
+    .search-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .search-input {
+      width: 100%; height: 48px; padding: 0 16px 0 42px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+      font: 500 0.95rem var(--font); outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-ring); background: var(--surface); }
+    .search-input::placeholder { color: var(--faint); }
+
+    select, .select-like {
+      width: 100%; height: 42px; padding: 0 36px 0 12px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); color: var(--text); font: 500 0.85rem var(--font); outline: none;
+      background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px;
+      appearance: none; -webkit-appearance: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-ring); background-color: var(--surface); }
+
+    /* Toggle switches */
     .toggles-bar {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 10px 14px;
-      border-radius: 12px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 26px; padding: 12px 16px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
     }
-    .toggle-pill { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-    .toggle-pill input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+    .toggle { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; font-weight: 600; color: var(--text); cursor: pointer; user-select: none; }
+    .toggle input { appearance: none; -webkit-appearance: none; width: 34px; height: 20px; border-radius: 999px; background: #d1d5db; position: relative; cursor: pointer; transition: background 0.2s; outline: none; }
+    .toggle input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform 0.2s; }
+    .toggle input:checked { background: var(--primary); }
+    .toggle input:checked::after { transform: translateX(14px); }
+    .toggle input:focus-visible { box-shadow: 0 0 0 3px var(--primary-ring); }
 
-    .manual-row { display: grid; grid-template-columns: 1fr 2fr auto; gap: 10px; align-items: center; margin-bottom: 8px; }
-    .btn-del { width: 38px; height: 38px; border-radius: 8px; border: none; background: #ef4444; color: white; font-weight: 900; cursor: pointer; }
-    .btn-add-circle {
-      width: 40px; height: 40px; border-radius: 50%; border: none; background: #10b981; color: white;
-      font-size: 1.3rem; font-weight: 900; cursor: pointer; margin: 4px auto; display: grid; place-items: center;
-    }
-
+    /* Buttons */
     .btn-primary {
-      width: 100%; height: 46px; border-radius: 10px; border: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
-      font-size: 0.88rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer;
+      width: 100%; height: 48px; border: none; border-radius: var(--radius-sm); cursor: pointer;
+      background: var(--primary); color: #fff; font: 600 0.9rem var(--font); letter-spacing: 0.01em;
+      box-shadow: 0 1px 2px rgba(67,56,202,0.4), 0 8px 22px rgba(79,70,229,0.28);
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
     }
-    .btn-secondary {
-      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-solid);
-      color: var(--accent); font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    .btn-primary:hover { background: var(--primary-strong); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-ghost {
+      height: 36px; padding: 0 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text); font: 600 0.78rem var(--font); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s; white-space: nowrap;
     }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary-strong); background: var(--primary-soft); }
 
-    /* Clean Card Exports */
+    .icon-circle {
+      width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
+      background: var(--green-soft); color: var(--green); display: grid; place-items: center; margin: 2px auto;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .icon-circle:hover { transform: scale(1.08); background: #d1fae5; }
+
+    /* Manual rows */
+    .manual-row { display: grid; grid-template-columns: minmax(120px, 0.8fr) 2fr 40px; gap: 10px; align-items: center; }
+    .btn-del {
+      width: 38px; height: 38px; border-radius: var(--radius-sm); border: 1px solid #fecaca; background: #fef2f2;
+      color: #b91c1c; cursor: pointer; display: grid; place-items: center; transition: all 0.15s;
+    }
+    .btn-del:hover { background: #fee2e2; border-color: #fca5a5; }
+
+    /* Exam grid */
+    .exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+
+    /* Free rooms */
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .room-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 8px;
+      background: var(--green-soft); border: 1px solid var(--green-border); color: var(--green);
+      font-size: 0.78rem; font-weight: 600;
+    }
+    .room-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+
+    .count-pill { font-size: 0.75rem; font-weight: 700; color: var(--primary-strong); background: var(--primary-soft); border: 1px solid #e0e7ff; padding: 5px 12px; border-radius: 999px; }
+
+    /* ── Export section ───────────────────────────────────── */
+    .export-wrap { display: flex; flex-direction: column; gap: 14px; }
     .export-toolbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 12px 16px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; box-shadow: var(--shadow-sm);
     }
-    #capture-card { width: 100%; padding: 34px 30px 26px; border-radius: 14px; transition: all 0.2s; }
-    #capture-card.card-mythic { background: radial-gradient(circle at top right, #1e1b4b, #090d16 70%); color: #f8fafc; border: 2px solid rgba(245, 158, 11, 0.45); }
-    #capture-card.card-mythic .c-title { color: #f59e0b; font-size: 2.4rem; font-weight: 900; text-align: center; }
-    #capture-card.card-mythic .c-sub { color: #cbd5e1; text-align: center; font-size: 0.82rem; margin-top: 4px; font-weight: 600; }
-    #capture-card.card-mythic .c-bar { height: 4px; background: linear-gradient(90deg, #f59e0b, #a855f7); margin: 14px 0 20px; border-radius: 2px; }
-    #capture-card.card-mythic table { width: 100%; border-collapse: collapse; }
-    #capture-card.card-mythic th { border: 1px solid rgba(245, 158, 11, 0.3); background: rgba(255,255,255,0.04); padding: 11px; color: #f59e0b; font-size: 0.8rem; font-weight: 800; }
-    #capture-card.card-mythic td { border: 1px solid rgba(255, 255, 255, 0.14); padding: 10px 14px; font-size: 0.82rem; }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .toolbar-label { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+    .segmented { display: flex; background: #eceef1; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 3px; gap: 2px; }
+    .segmented button {
+      height: 30px; padding: 0 12px; border: none; background: transparent; border-radius: 7px;
+      font: 600 0.75rem var(--font); color: var(--muted); cursor: pointer; transition: all 0.15s;
+    }
+    .segmented button:hover { color: var(--text); }
+    .segmented button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
 
-    #capture-card.card-dark { background: #111827; color: #ffffff; border: 1px solid #374151; }
-    #capture-card.card-dark .c-title { color: #38bdf8; font-size: 2.4rem; font-weight: 900; text-align: center; }
-    #capture-card.card-dark .c-sub { color: #94a3b8; text-align: center; font-size: 0.82rem; margin-top: 4px; font-weight: 600; }
-    #capture-card.card-dark .c-bar { height: 4px; background: #0284c7; margin: 14px 0 20px; }
-    #capture-card.card-dark table { width: 100%; border-collapse: collapse; }
-    #capture-card.card-dark th { border: 1px solid #374151; padding: 11px; color: #ffffff; font-size: 0.8rem; font-weight: 800; }
-    #capture-card.card-dark td { border: 1px solid #374151; padding: 10px 14px; font-size: 0.82rem; }
+    /* ── Capture card (export artifact) ───────────────────── */
+    #capture-card { width: 100%; padding: 36px 32px 26px; border-radius: 16px; transition: all 0.2s; font-family: var(--font); }
+    #capture-card .c-kicker { text-align: center; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.72; margin-bottom: 10px; }
+    #capture-card .c-title { font-size: 2.3rem; font-weight: 800; letter-spacing: -0.03em; text-align: center; line-height: 1.1; }
+    #capture-card .c-sub { text-align: center; font-size: 0.8rem; margin-top: 6px; font-weight: 500; opacity: 0.85; }
+    #capture-card .c-bar { height: 3px; margin: 18px auto 22px; width: 96px; border-radius: 2px; }
+    #capture-card table { width: 100%; border-collapse: collapse; }
+    #capture-card th { text-align: left; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 12px; }
+    #capture-card td { padding: 10px 12px; font-size: 0.83rem; line-height: 1.35; }
+    #capture-card .c-foot { text-align: center; margin-top: 24px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; opacity: 0.75; }
 
-    #capture-card.card-light { background: #ffffff; color: #000000; border: 2px solid #000000; }
-    #capture-card.card-light .c-title { color: #0284c7; font-size: 2.6rem; font-weight: 900; text-align: center; font-family: Georgia, serif; }
-    #capture-card.card-light .c-sub { color: #334155; text-align: center; font-size: 0.82rem; margin-top: 4px; font-weight: 700; }
-    #capture-card.card-light .c-bar { height: 5px; background: #0284c7; margin: 14px 0 20px; }
-    #capture-card.card-light table { width: 100%; border-collapse: collapse; border: 2px solid #000; }
-    #capture-card.card-light th { border: 2px solid #000; padding: 11px; color: #000; font-size: 0.84rem; font-weight: 900; }
-    #capture-card.card-light td { border: 2px solid #000; padding: 10px 14px; font-size: 0.82rem; color: #000; font-weight: 600; }
+    /* Midnight (default) */
+    #capture-card.card-mythic { background: linear-gradient(165deg, #141a2e 0%, #0b1020 100%); color: #e8edf7; border: 1px solid rgba(148, 163, 252, 0.22); }
+    #capture-card.card-mythic .c-title { color: #f5d489; }
+    #capture-card.card-mythic .c-bar { background: linear-gradient(90deg, #f5d489, #a5b4fc); }
+    #capture-card.card-mythic th { color: #c7d2fe; border-bottom: 1px solid rgba(165, 180, 252, 0.35); }
+    #capture-card.card-mythic td { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
 
-    .cr-badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 800; margin-left: 6px; background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
-    #capture-card.card-light .cr-badge { background: #e0f2fe; color: #0369a1; border-color: #0284c7; }
+    /* Slate */
+    #capture-card.card-dark { background: #101827; color: #f1f5f9; border: 1px solid #273449; }
+    #capture-card.card-dark .c-title { color: #7dd3fc; }
+    #capture-card.card-dark .c-bar { background: #38bdf8; }
+    #capture-card.card-dark th { color: #94a3b8; border-bottom: 1px solid #273449; }
+    #capture-card.card-dark td { border-bottom: 1px solid #1f2a3d; }
+
+    /* Paper (print-friendly) */
+    #capture-card.card-light { background: #ffffff; color: #111827; border: 1.5px solid #111827; }
+    #capture-card.card-light .c-title { color: #111827; }
+    #capture-card.card-light .c-bar { background: #111827; }
+    #capture-card.card-light th { color: #374151; border-bottom: 2px solid #111827; }
+    #capture-card.card-light td { border-bottom: 1px solid #e5e7eb; }
+
+    .cr-badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; margin-left: 7px; background: rgba(125,211,252,0.14); color: #0369a1; border: 1px solid rgba(125,211,252,0.4); vertical-align: 1px; }
+    #capture-card.card-mythic .cr-badge { background: rgba(245,212,137,0.12); color: #f5d489; border-color: rgba(245,212,137,0.35); }
+    #capture-card.card-dark .cr-badge { background: rgba(56,189,248,0.12); color: #7dd3fc; border-color: rgba(56,189,248,0.35); }
+    #capture-card.card-light .cr-badge { background: #f3f4f6; color: #111827; border-color: #d1d5db; }
+
+    .card-foot-link { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    .footer { text-align: center; font-size: 0.74rem; color: var(--faint); padding-top: 6px; line-height: 1.7; }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .stat-strip { grid-template-columns: 1fr; }
+      .stat + .stat { border-left: none; border-top: 1px solid var(--border); }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: 0 14px 56px; }
+      .topbar { margin: 0 -14px; padding: 0 14px; }
+      .topbar-right { display: none; }
+      .hero { padding-top: 40px; }
+      .panel { padding: 18px 16px; }
+      .manual-row { grid-template-columns: 1fr 1fr 40px; }
+      #capture-card .c-title { font-size: 1.6rem; }
+      #capture-card { padding: 26px 18px 20px; }
+    }
+
+    /* ── Print ────────────────────────────────────────────── */
+    @media print {
+      body { background: #fff; }
+      .topbar, .hero, .tabs, .panel, .export-toolbar, .footer { display: none !important; }
+      .app-shell { padding: 0; display: block; }
+      #export-section { display: block !important; }
+      #capture-card { box-shadow: none; border-radius: 0; }
+    }
   </style>
 </head>
 <body>
 
-  <canvas id="bg-canvas"></canvas>
-  <div class="floating-orb orb-1"></div>
-  <div class="floating-orb orb-2"></div>
-
   <div class="app-shell">
-    <header class="top-bar">
-      <div class="brand-badge">
-        <div class="mythic-cube">M</div>
-        <div>
-          <div style="font-weight: 900; font-size: 0.95rem;">MYTHIC CHEATSHEET</div>
-          <div style="font-size: 0.68rem; color: var(--muted);">mythicheatsheet.netlify.app</div>
-        </div>
-      </div>
-      <div class="world-pills">
-        <button class="world-pill active" onclick="setWorld('abyss', this)">🌌 Mythic Abyss</button>
-        <button class="world-pill" onclick="setWorld('synthwave', this)">🌆 Synthwave Grid</button>
-        <button class="world-pill" onclick="setWorld('botanical', this)">🌿 Cyber-Botanical</button>
-        <button class="world-pill" onclick="setWorld('brutalist', this)">📐 Neo-Brutalist</button>
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Mythic Cheatsheet home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="url(#brandGrad)"/>
+          <path d="M17.6 6 9.5 17.2h5.2L13.4 26l8.6-11.4h-5.3L17.6 6Z" fill="#fff" fill-opacity="0.95"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#6366f1"/><stop offset="1" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>
+          <span class="brand-name">Mythic Cheatsheet</span><br />
+          <span class="brand-tag">FAST-NUCES Lahore</span>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <span>Open at</span>
+        <a href="https://mythicheatsheet.netlify.app">mythicheatsheet.netlify.app</a>
       </div>
     </header>
 
-    <section class="hero-box">
-      <h1 class="hero-title">MYTHIC FAST-LHR PORTAL</h1>
-      <div class="hero-meta">
-        LAST UPDATED: <span id="meta-updated">—</span><br />
-        VERSION: <span id="meta-version">—</span>
-      </div>
-      <div class="hero-pill">
-        <span>✨ Smart Credit Hours</span> •
-        <span>⚡ 1-Click Exam Auto-Fill</span> •
-        <span id="meta-exam-badge">💀 EXAMS</span>
+    <!-- Hero -->
+    <section class="hero">
+      <span class="eyebrow"><span class="dot"></span>Fall 2026 · Official FAST Data</span>
+      <h1>Your timetable &amp; exam sheet,<br /><span class="accent">sorted in one click.</span></h1>
+      <p class="lede">Pick your section and get your routine instantly — or build a custom one across sections and auto-fill your exam date sheet straight from your timetable.</p>
+
+      <div class="stat-strip" aria-label="Data status">
+        <div class="stat">
+          <span class="stat-label">Last updated</span>
+          <span class="stat-value" id="meta-updated">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Version</span>
+          <span class="stat-value" id="meta-version">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Exam period</span>
+          <span class="stat-value exam" id="meta-exam-badge">FINAL EXAMS</span>
+        </div>
       </div>
     </section>
 
-    <div class="mode-grid">
-      <div class="mode-card active" id="tab-quick" onclick="switchMode('quick')">
-        <h3>⚡ Section TimeTable</h3>
-        <p>Instant Search →</p>
-      </div>
-      <div class="mode-card" id="tab-manual" onclick="switchMode('manual')">
-        <h3>🛠️ Manual Generator</h3>
-        <p>Mix Sections →</p>
-      </div>
-      <div class="mode-card" id="tab-exams" onclick="switchMode('exams')">
-        <h3 id="card-exam-title">💀 Exam DateSheet</h3>
-        <p>Auto-Fill Exams →</p>
-      </div>
-      <div class="mode-card" id="tab-rooms" onclick="switchMode('rooms')">
-        <h3>🚪 Free Room Radar</h3>
-        <p>Find Empty Rooms →</p>
-      </div>
+    <!-- Mode tabs -->
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button class="tab active" id="tab-quick" role="tab" onclick="switchMode('quick')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Section Timetable<small>Instant search</small></span>
+      </button>
+      <button class="tab" id="tab-manual" role="tab" onclick="switchMode('manual')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span>Manual Builder<small>Mix sections</small></span>
+      </button>
+      <button class="tab" id="tab-exams" role="tab" onclick="switchMode('exams')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span id="card-exam-title">Final Exams Date Sheet<small>Auto-fill from timetable</small></span>
+      </button>
+      <button class="tab" id="tab-rooms" role="tab" onclick="switchMode('rooms')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M3 7h18"/><path d="M3 17h18"/></svg>
+        <span>Free Rooms<small>Real-time radar</small></span>
+      </button>
     </div>
 
     <!-- MODE 1: SECTION TIMETABLE -->
-    <section id="panel-quick" class="studio-panel">
+    <section id="panel-quick" class="panel" role="tabpanel">
       <div class="panel-header">
-        <h2>Customize Your Section TimeTable</h2>
-        <span id="quick-cr-total" style="font-size: 0.82rem; font-weight: 800; color: var(--accent);"></span>
+        <div>
+          <h2>Section timetable</h2>
+          <p class="sub">Type your section exactly as listed, e.g. BDS-5A, BCS-1A1, BSE-3A</p>
+        </div>
+        <span class="count-pill" id="quick-cr-total"></span>
       </div>
       <div>
-        <label style="font-size: 0.74rem; font-weight: 800; color: var(--muted); display: block; margin-bottom: 6px;">
-          SEARCH & SELECT SECTION (e.g. BDS-5A, BCS-1A1, BSE-3A)
-        </label>
-        <input type="text" id="quick-sec-input" list="sec-datalist" placeholder="Type section e.g. BDS-5A..." oninput="renderQuickTimetable()" />
+        <label class="field-label" for="quick-sec-input">Search section</label>
+        <div class="search-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" class="search-input" id="quick-sec-input" list="sec-datalist" placeholder="e.g. BDS-5A…" autocomplete="off" spellcheck="false" oninput="renderQuickTimetable()" />
+        </div>
         <datalist id="sec-datalist"></datalist>
       </div>
       <div class="toggles-bar">
-        <label class="toggle-pill"><input type="checkbox" id="q-teachers" checked onchange="renderQuickTimetable()"> Show Teachers</label>
-        <label class="toggle-pill"><input type="checkbox" id="q-credits" checked onchange="renderQuickTimetable()"> Show Credit Hours</label>
+        <label class="toggle"><input type="checkbox" id="q-teachers" checked onchange="renderQuickTimetable()"> Show teachers</label>
+        <label class="toggle"><input type="checkbox" id="q-credits" checked onchange="renderQuickTimetable()"> Show credit hours</label>
       </div>
     </section>
 
     <!-- MODE 2: MANUAL GENERATOR -->
-    <section id="panel-manual" class="studio-panel" style="display: none;">
-      <div class="panel-header">
-        <h2>Manual Multi-Section Generator</h2>
-        <div style="display: flex; gap: 8px;">
-          <button class="btn-secondary" onclick="loadSectionIntoManual()">📥 Load Section Courses</button>
-          <button class="btn-secondary" onclick="clearManualRows()">🗑️ Clear Rows</button>
-        </div>
-      </div>
-      <div id="manual-rows"></div>
-      <button class="btn-add-circle" onclick="addManualRow()" title="Add Course">+</button>
-      <div class="toggles-bar">
-        <label class="toggle-pill"><input type="checkbox" id="m-teachers" checked> Enable Teachers</label>
-        <label class="toggle-pill"><input type="checkbox" id="m-credits" checked> Enable Credit Hours</label>
-      </div>
-      <button class="btn-primary" onclick="generateManualSchedule()">⚡ Generate Custom TimeTable</button>
-    </section>
-
-    <!-- MODE 3: EXAM DATESHEET -->
-    <section id="panel-exams" class="studio-panel" style="display: none;">
+    <section id="panel-manual" class="panel" role="tabpanel" style="display: none;">
       <div class="panel-header">
         <div>
-          <h2 id="exam-creator-heading">EXAM TIME TABLE CREATOR</h2>
-          <p style="font-size: 0.74rem; color: var(--muted); margin-top: 2px;">Select up to 9 courses by code/title or auto-fill directly from your timetable</p>
-        </div>
-        <button class="btn-secondary" onclick="autoFillExamsFromTimetable()">⚡ Auto-Fill From TimeTable</button>
-      </div>
-      <div id="exam-selectors-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;"></div>
-      <button class="btn-primary" onclick="generateExamSchedule()">🔥 Generate Exam DateSheet</button>
-    </section>
-
-    <!-- MODE 4: FREE ROOM RADAR -->
-    <section id="panel-rooms" class="studio-panel" style="display: none;">
-      <div class="panel-header">
-        <h2>Campus Free Room & Lab Radar</h2>
-        <span id="free-room-count" style="font-size: 0.8rem; font-weight: 800; color: var(--accent);"></span>
-      </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-        <select id="radar-day" onchange="renderFreeRooms()">
-          <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
-        </select>
-        <select id="radar-slot" onchange="renderFreeRooms()">
-          <option value="08:30">08:30 AM – 09:50 AM</option>
-          <option value="10:00">10:00 AM – 11:20 AM</option>
-          <option value="11:30">11:30 AM – 12:50 PM</option>
-          <option value="13:00">01:00 PM – 02:20 PM</option>
-          <option value="14:30">02:30 PM – 03:50 PM</option>
-          <option value="16:00">04:00 PM – 05:20 PM</option>
-        </select>
-      </div>
-      <div id="free-rooms-grid" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;"></div>
-    </section>
-
-    <!-- EXPORT CARD -->
-    <div id="export-section" style="display: none; flex-direction: column; gap: 14px;">
-      <div class="export-toolbar">
-        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span style="font-size: 0.74rem; font-weight: 800; color: var(--muted);">CARD THEME:</span>
-          <button class="btn-secondary" onclick="setCardStyle('card-mythic')">🌌 Mythic Gold</button>
-          <button class="btn-secondary" onclick="setCardStyle('card-dark')">🌑 Classic Dark</button>
-          <button class="btn-secondary" onclick="setCardStyle('card-light')">☀️ Crisp White</button>
+          <h2>Manual builder</h2>
+          <p class="sub">Combine courses from different sections into one routine</p>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="btn-secondary" onclick="downloadCardPNG()">📥 Download PNG Image</button>
-          <button class="btn-secondary" onclick="window.print()">🖨️ Print</button>
+          <button class="btn-ghost" onclick="loadSectionIntoManual()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Load section courses
+          </button>
+          <button class="btn-ghost" onclick="clearManualRows()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Clear rows
+          </button>
+        </div>
+      </div>
+      <div id="manual-rows" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      <button class="icon-circle" onclick="addManualRow()" title="Add course" aria-label="Add course">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="toggles-bar">
+        <label class="toggle"><input type="checkbox" id="m-teachers" checked> Show teachers</label>
+        <label class="toggle"><input type="checkbox" id="m-credits" checked> Show credit hours</label>
+      </div>
+      <button class="btn-primary" onclick="generateManualSchedule()">
+        Generate custom timetable
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- MODE 3: EXAM DATE SHEET -->
+    <section id="panel-exams" class="panel" role="tabpanel" style="display: none;">
+      <div class="panel-header">
+        <div>
+          <h2 id="exam-creator-heading">Final Exams — Date Sheet Creator</h2>
+          <p class="sub">Pick up to 9 courses, or auto-fill directly from your timetable above</p>
+        </div>
+        <button class="btn-ghost" onclick="autoFillExamsFromTimetable()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Auto-fill from timetable
+        </button>
+      </div>
+      <div id="exam-selectors-grid" class="exam-grid"></div>
+      <button class="btn-primary" onclick="generateExamSchedule()">
+        Generate exam date sheet
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- MODE 4: FREE ROOMS -->
+    <section id="panel-rooms" class="panel" role="tabpanel" style="display: none;">
+      <div class="panel-header">
+        <div>
+          <h2>Free room radar</h2>
+          <p class="sub">Rooms and labs sitting empty in a slot — first come, first served</p>
+        </div>
+        <span class="count-pill" id="free-room-count"></span>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div>
+          <label class="field-label" for="radar-day">Day</label>
+          <select id="radar-day" onchange="renderFreeRooms()">
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="radar-slot">Slot</label>
+          <select id="radar-slot" onchange="renderFreeRooms()">
+            <option value="08:30">08:30 AM – 09:50 AM</option>
+            <option value="10:00">10:00 AM – 11:20 AM</option>
+            <option value="11:30">11:30 AM – 12:50 PM</option>
+            <option value="13:00">01:00 PM – 02:20 PM</option>
+            <option value="14:30">02:30 PM – 03:50 PM</option>
+            <option value="16:00">04:00 PM – 05:20 PM</option>
+          </select>
+        </div>
+      </div>
+      <div id="free-rooms-grid" class="chip-grid"></div>
+    </section>
+
+    <!-- EXPORT -->
+    <div id="export-section" class="export-wrap" style="display: none;">
+      <div class="export-toolbar">
+        <div class="toolbar-group">
+          <span class="toolbar-label">Theme</span>
+          <div class="segmented" id="theme-segmented">
+            <button class="active" onclick="setCardStyle('card-mythic', this)">Midnight</button>
+            <button onclick="setCardStyle('card-dark', this)">Slate</button>
+            <button onclick="setCardStyle('card-light', this)">Paper</button>
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn-ghost" onclick="downloadCardPNG()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PNG
+          </button>
+          <button class="btn-ghost" onclick="window.print()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print
+          </button>
         </div>
       </div>
 
       <div id="capture-card" class="card-mythic">
+        <div class="c-kicker">FAST-NUCES Lahore · Fall 2026</div>
         <div class="c-title" id="card-heading">BDS-5A</div>
         <div class="c-sub" id="card-subheading">Total Enrolled: 14 Credit Hours</div>
         <div class="c-bar"></div>
         <table id="card-table"></table>
-        <div style="text-align: center; margin-top: 24px; font-weight: 800; font-size: 0.95rem;">
-          Generate your TimeTable & Exam Sheet at <span style="color: var(--accent);">mythicheatsheet.netlify.app</span>
-        </div>
+        <div class="c-foot">Generated at <a class="card-foot-link" href="https://mythicheatsheet.netlify.app">mythicheatsheet.netlify.app</a></div>
       </div>
     </div>
 
-    <footer style="text-align: center; font-size: 0.75rem; color: var(--muted); padding-top: 10px;">
-      MYTHIC CHEATSHEET • FAST-NUCES Lahore • Built for Students
+    <footer class="footer">
+      Mythic Cheatsheet — FAST-NUCES Lahore · Built for students<br />
+      Data is refreshed automatically from the official timetable and date sheet.
     </footer>
   </div>
 
   <script src="data.js"></script>
   <script>
-    // Canvas animation
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let shapes = [];
-    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    window.addEventListener('resize', resize); resize();
-    for (let i = 0; i < 18; i++) {
-      shapes.push({
-        x: Math.random() * innerWidth, y: Math.random() * innerHeight, size: 18 + Math.random() * 32,
-        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4, angle: Math.random() * 6.28,
-        vAngle: (Math.random() - 0.5) * 0.01, sides: [3, 4, 6][i % 3]
-      });
-    }
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--particle-color') || 'rgba(245,158,11,0.3)';
-      ctx.lineWidth = 1.2;
-      shapes.forEach(s => {
-        s.x += s.vx; s.y += s.vy; s.angle += s.vAngle;
-        if (s.x < -50) s.x = canvas.width + 50; if (s.x > canvas.width + 50) s.x = -50;
-        if (s.y < -50) s.y = canvas.height + 50; if (s.y > canvas.height + 50) s.y = -50;
-        ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.angle); ctx.beginPath();
-        for (let i = 0; i < s.sides; i++) {
-          const a = (i / s.sides) * Math.PI * 2;
-          ctx.lineTo(Math.cos(a) * s.size, Math.sin(a) * s.size);
-        }
-        ctx.closePath(); ctx.stroke(); ctx.restore();
-      });
-      requestAnimationFrame(draw);
-    }
-    draw();
-
-    function setWorld(w, btn) {
-      document.documentElement.dataset.world = w;
-      document.querySelectorAll('.world-pill').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-    }
-
-    // Data Engine
+    // Data engine
     const RAW = window.TIMETABLE_DATA || { meta: {}, entries: [], exams: [] };
     const TT = RAW.entries || [];
     const EXAMS = RAW.exams || [];
@@ -463,7 +551,8 @@
 
     function switchMode(m) {
       ['quick', 'manual', 'exams', 'rooms'].forEach(x => {
-        document.getElementById('panel-' + x).style.display = (x === m) ? 'flex' : 'none';
+        const panel = document.getElementById('panel-' + x);
+        panel.style.display = (x === m) ? 'flex' : 'none';
         document.getElementById('tab-' + x).classList.toggle('active', x === m);
       });
       if (m === 'rooms') renderFreeRooms();
@@ -488,11 +577,13 @@
       div.className = 'manual-row';
       div.id = id;
       div.innerHTML = `
-        <select onchange="fillManualCourses('${id}', this.value)">
+        <select aria-label="Section" onchange="fillManualCourses('${id}', this.value)">
           ${allSecs.map(s => `<option value="${s}" ${s === defaultSec ? 'selected' : ''}>${s}</option>`).join('')}
         </select>
-        <select id="${id}-c"></select>
-        <button class="btn-del" onclick="document.getElementById('${id}').remove()">✕</button>
+        <select aria-label="Course" id="${id}-c"></select>
+        <button class="btn-del" onclick="document.getElementById('${id}').remove()" aria-label="Remove course">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       `;
       c.appendChild(div);
       fillManualCourses(id, defaultSec, defaultCourse);
@@ -539,19 +630,16 @@
       classes.forEach(c => crMap.set(c.code || c.course, calcCredits(c)));
       const totalCr = [...crMap.values()].reduce((a, b) => a + b, 0);
 
-      document.getElementById('quick-cr-total').textContent = `Enrolled: ${crMap.size} Courses • ${totalCr} Credit Hours`;
+      document.getElementById('quick-cr-total').textContent = `${crMap.size} courses · ${totalCr} credit hours`;
       document.getElementById('card-heading').textContent = title;
       document.getElementById('card-subheading').textContent = opts.isManual
-        ? `(Generated using Manual Generator • Total: ${totalCr} Credit Hours)`
-        : `${RAW.meta?.version || 'Fall 2026'} • Total: ${totalCr} Credit Hours`;
+        ? `Manual selection · ${totalCr} credit hours`
+        : `${RAW.meta?.version || 'Fall 2026'} · ${totalCr} credit hours`;
 
       const byDay = {};
-      classes.forEach(c => {
-        if (!byDay[c.day]) byDay[c.day] = [];
-        byDay[c.day].push(c);
-      });
+      classes.forEach(c => { if (!byDay[c.day]) byDay[c.day] = []; byDay[c.day].push(c); });
 
-      let html = `<thead><tr><th style="width:125px;">Day</th><th>Course Name</th><th style="width:205px;">Timing</th><th style="width:115px;">Venue</th></tr></thead><tbody>`;
+      let html = `<thead><tr><th style="width:110px;">Day</th><th>Course</th><th style="width:180px;">Time</th><th style="width:110px;">Room</th></tr></thead><tbody>`;
 
       DAYS.filter(d => byDay[d]).forEach(day => {
         const list = byDay[day].sort((a, b) => (a.slot || '').localeCompare(b.slot || ''));
@@ -559,21 +647,21 @@
           const cr = calcCredits(item);
           const crLabel = cr === 0 ? 'NC' : `${cr} Cr`;
           html += `<tr>`;
-          if (idx === 0) html += `<td rowspan="${list.length}" style="text-align:center; font-weight:900; vertical-align:middle;">${day}</td>`;
+          if (idx === 0) html += `<td rowspan="${list.length}" style="font-weight:700; vertical-align:middle; opacity:0.9;">${day.slice(0, 3)}</td>`;
           html += `
             <td>
-              <div style="font-weight:800;">${item.course} ${opts.showCredits ? `<span class="cr-badge">${crLabel}</span>` : ''}</div>
-              ${opts.showTeachers && item.teacher ? `<div style="font-size:0.73rem; opacity:0.75; margin-top:3px;">${item.teacher}</div>` : ''}
+              <div style="font-weight:600;">${item.course}${opts.showCredits ? `<span class="cr-badge">${crLabel}</span>` : ''}</div>
+              ${opts.showTeachers && item.teacher ? `<div style="font-size:0.72rem; opacity:0.66; margin-top:3px;">${item.teacher}</div>` : ''}
             </td>
-            <td style="text-align:center; white-space:nowrap; font-weight:700;">${fmt12(item.slot)}</td>
-            <td style="text-align:center; font-weight:800;">${item.room || 'TBA'}</td>
+            <td style="white-space:nowrap; font-weight:500;">${fmt12(item.slot)}</td>
+            <td style="font-weight:600;">${item.room || 'TBA'}</td>
           </tr>`;
         });
       });
       html += `</tbody>`;
       document.getElementById('card-table').innerHTML = html;
       document.getElementById('export-section').style.display = 'flex';
-      document.getElementById('capture-card').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('capture-card').scrollIntoView?.({ behavior: 'smooth', block: 'start' });
     }
 
     function initExamSelectors() {
@@ -581,7 +669,7 @@
       const sorted = [...EXAMS].sort((a, b) => a.code.localeCompare(b.code));
       let h = '';
       for (let i = 0; i < 9; i++) {
-        h += `<select id="ep-${i}"><option value="">-- Course ${i+1}: None --</option>${sorted.map(e => `<option value="${e.code}">${e.code} — ${e.course}</option>`).join('')}</select>`;
+        h += `<select id="ep-${i}" aria-label="Course ${i + 1}"><option value="">Course ${i + 1} — none</option>${sorted.map(e => `<option value="${e.code}">${e.code} — ${e.course}</option>`).join('')}</select>`;
       }
       c.innerHTML = h;
     }
@@ -593,10 +681,7 @@
       for (let i = 0; i < 9; i++) document.getElementById(`ep-${i}`).value = '';
       codes.forEach(cd => {
         const match = EXAMS.find(e => e.code.toUpperCase().replace('-', '') === cd);
-        if (match && idx < 9) {
-          document.getElementById(`ep-${idx}`).value = match.code;
-          idx++;
-        }
+        if (match && idx < 9) { document.getElementById(`ep-${idx}`).value = match.code; idx++; }
       });
       generateExamSchedule();
     }
@@ -607,21 +692,21 @@
         const v = document.getElementById(`ep-${i}`).value;
         if (v) picked.push(v);
       }
-      if (!picked.length) return alert('Select course codes or click Auto-Fill!');
+      if (!picked.length) return alert('Select course codes or use auto-fill.');
       const matched = EXAMS.filter(e => picked.includes(e.code));
       const title = String(RAW.meta?.examType || 'EXAMS').toUpperCase();
       const hasDateSheet = /date\s*sheet/i.test(title);
       document.getElementById('card-heading').textContent = hasDateSheet ? title : `${title} DATE SHEET`;
-      document.getElementById('card-subheading').textContent = `(${matched.length} Exams Selected • ${RAW.meta?.version || 'Fall 2026'})`;
+      document.getElementById('card-subheading').textContent = `${matched.length} exams selected · ${RAW.meta?.version || 'Fall 2026'}`;
 
-      let html = `<thead><tr><th style="width:140px;">Date</th><th style="width:120px;">Day</th><th>Course Code & Name</th><th style="width:210px;">Timing</th></tr></thead><tbody>`;
+      let html = `<thead><tr><th style="width:150px;">Date</th><th style="width:110px;">Day</th><th>Course</th><th style="width:210px;">Time</th></tr></thead><tbody>`;
       matched.forEach(ex => {
-        html += `<tr><td style="text-align:center; font-weight:800;">${ex.date}</td><td style="text-align:center; font-weight:700;">${ex.day}</td><td><span class="cr-badge" style="margin-right:6px;">${ex.code}</span> <strong>${ex.course}</strong></td><td style="text-align:center; font-weight:800;">${ex.slot}</td></tr>`;
+        html += `<tr><td style="font-weight:600;">${ex.date}</td><td style="font-weight:500; opacity:0.85;">${ex.day}</td><td><span class="cr-badge" style="margin:0 7px 0 0;">${ex.code}</span><strong style="font-weight:600;">${ex.course}</strong></td><td style="font-weight:500;">${ex.slot}</td></tr>`;
       });
       html += `</tbody>`;
       document.getElementById('card-table').innerHTML = html;
       document.getElementById('export-section').style.display = 'flex';
-      document.getElementById('capture-card').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('capture-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function renderFreeRooms() {
@@ -630,17 +715,19 @@
       const all = [...new Set(TT.map(e => (e.room || '').trim()).filter(Boolean))].sort();
       const busy = new Set(TT.filter(e => e.day === day && (e.slot || '').startsWith(slot)).map(e => (e.room || '').trim()));
       const free = all.filter(r => !busy.has(r));
-      document.getElementById('free-room-count').textContent = `${free.length} of ${all.length} Free`;
-      document.getElementById('free-rooms-grid').innerHTML = free.map(r => `
-        <span style="padding:8px 14px; border-radius:8px; border:1px solid var(--border); background:rgba(16,185,129,0.12); color:#34d399; font-weight:800; font-size:0.8rem;">🚪 ${r}</span>
-      `).join('');
+      document.getElementById('free-room-count').textContent = `${free.length} of ${all.length} free`;
+      document.getElementById('free-rooms-grid').innerHTML = free.map(r => `<span class="room-chip">${r}</span>`).join('');
     }
 
-    function setCardStyle(cls) { document.getElementById('capture-card').className = cls; }
+    function setCardStyle(cls, btn) {
+      document.getElementById('capture-card').className = cls;
+      document.querySelectorAll('#theme-segmented button').forEach(b => b.classList.toggle('active', b === btn));
+    }
+
     function downloadCardPNG() {
       const card = document.getElementById('capture-card');
       const title = document.getElementById('card-heading').textContent.trim();
-      html2canvas(card, { scale: 2, useCORS: true }).then(c => {
+      html2canvas(card, { scale: 2, useCORS: true, backgroundColor: null }).then(c => {
         const a = document.createElement('a');
         a.download = `${title}_MythicCheatSheet.png`;
         a.href = c.toDataURL('image/png');
@@ -650,13 +737,15 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       if (RAW.meta?.lastUpdated) document.getElementById('meta-updated').textContent = RAW.meta.lastUpdated;
-      if (RAW.meta?.version) document.getElementById('meta-version').textContent = String(RAW.meta.version).toUpperCase();
+      if (RAW.meta?.version) document.getElementById('meta-version').textContent = String(RAW.meta.version);
       if (RAW.meta?.examType) {
         const examTitle = String(RAW.meta.examType).toUpperCase();
         const hasDateSheet = /date\s*sheet/i.test(examTitle);
-        document.getElementById('meta-exam-badge').textContent = `💀 ${examTitle} ACTIVE`;
-        document.getElementById('card-exam-title').textContent = hasDateSheet ? `💀 ${examTitle}` : `💀 ${examTitle} DateSheet`;
-        document.getElementById('exam-creator-heading').textContent = `${examTitle} TIME TABLE CREATOR`;
+        document.getElementById('meta-exam-badge').textContent = examTitle;
+        document.getElementById('card-exam-title').innerHTML = hasDateSheet
+          ? `${examTitle}<small>Date sheet creator</small>`
+          : `${examTitle} Date Sheet<small>Auto-fill from timetable</small>`;
+        document.getElementById('exam-creator-heading').textContent = `${examTitle} — Date Sheet Creator`;
       }
       const secs = [...new Set(TT.flatMap(e => secTokens(e.section)))].sort();
       document.getElementById('sec-datalist').innerHTML = secs.map(s => `<option value="${s}"></option>`).join('');
