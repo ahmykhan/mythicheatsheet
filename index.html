@@ -1159,15 +1159,60 @@
       c.innerHTML = h;
     }
 
+    // Fast labs are coded <dept-letter>L<number> in the datesheet (DL3004) but the
+    // timetable often reuses the theory code for the lab row (DS3004) — so exact
+    // code matching alone silently loses lab exams (e.g. Ms. Eesha tur Razia's
+    // Data Warehousing lab for BDS-5A never appeared). Match per class, preferring
+    // theory↔theory and lab↔lab, with the L-swap and course-name fallbacks.
+    function normalizeCourseCode(c) {
+      return String(c || '').toUpperCase().replace(/[-\s*]/g, '');
+    }
+    function isLabCourse(name) {
+      return /lab/i.test(name || '');
+    }
+    function examCourseBase(name) {
+      return String(name || '').toLowerCase()
+        .replace(/\s*[-–]\s*lab\b.*$/i, '')
+        .replace(/\s*\((?:lab|laboratory)[^)]*\)\s*$/i, '')
+        .trim();
+    }
+
+    function findExamForClass(cls) {
+      const code = normalizeCourseCode(cls.code);
+      if (!code) return null;
+      const wantLab = isLabCourse(cls.course);
+      const kind = e => isLabCourse(e.course) === wantLab;
+      const derived = code.length >= 3 ? code.charAt(0) + 'L' + code.slice(2) : null;
+      const candidates = [];
+      const push = list => { for (const e of list) candidates.push(e); };
+      push(EXAMS.filter(e => normalizeCourseCode(e.code) === code));
+      if (derived && derived !== code) push(EXAMS.filter(e => normalizeCourseCode(e.code) === derived));
+      const base = examCourseBase(cls.course);
+      if (base) {
+        push(EXAMS.filter(e => kind(e) && examCourseBase(e.course) === base));
+        push(EXAMS.filter(e => kind(e) && (examCourseBase(e.course).includes(base) || base.includes(examCourseBase(e.course)))));
+      }
+      if (!candidates.length) return null;
+      const exactKind = candidates.find(e => normalizeCourseCode(e.code) === code && kind(e));
+      if (exactKind) return exactKind;
+      const derivedKind = derived ? candidates.find(e => normalizeCourseCode(e.code) === derived && kind(e)) : null;
+      if (derivedKind) return derivedKind;
+      if (wantLab) return candidates.find(kind) || null;   // never offer the theory sitting for a lab
+      return candidates.find(kind) || candidates[0];
+    }
+
     function autoFillExamsFromTimetable() {
       if (!currentClasses.length) renderQuickTimetable();
-      const codes = [...new Set(currentClasses.map(c => (c.code || '').toUpperCase().replace('-', '')))].filter(Boolean);
-      let idx = 0;
+      const picked = [], seen = new Set();
+      for (const cls of currentClasses) {
+        const ex = findExamForClass(cls);
+        if (!ex) continue;
+        const key = normalizeCourseCode(ex.code) + '|' + ex.date + '|' + ex.slot;
+        if (seen.has(key)) continue;
+        seen.add(key); picked.push(ex);
+      }
       for (let i = 0; i < 9; i++) document.getElementById(`ep-${i}`).value = '';
-      codes.forEach(cd => {
-        const match = EXAMS.find(e => e.code.toUpperCase().replace('-', '') === cd);
-        if (match && idx < 9) { document.getElementById(`ep-${idx}`).value = match.code; idx++; }
-      });
+      picked.slice(0, 9).forEach((ex, i) => { document.getElementById(`ep-${i}`).value = ex.code; });
       generateExamSchedule();
     }
 
@@ -1182,7 +1227,7 @@
       const title = String(RAW.meta?.examType || 'EXAMS').toUpperCase();
       const hasDateSheet = /date\s*sheet/i.test(title);
       document.getElementById('card-heading').textContent = hasDateSheet ? title : `${title} DATE SHEET`;
-      document.getElementById('card-subheading').textContent = `${matched.length} exams selected · ${RAW.meta?.version || 'Fall 2026'}`;
+      document.getElementById('card-subheading').textContent = `${matched.length} exams selected · ${RAW.meta?.dsVersion || RAW.meta?.version || 'Fall 2026'}`;
 
       let html = `<thead><tr><th style="width:150px;">Date</th><th style="width:110px;">Day</th><th>Course</th><th style="width:210px;">Time</th></tr></thead><tbody>`;
       matched.forEach(ex => {
@@ -1319,7 +1364,11 @@
       const cardLink = document.getElementById('card-link');
       if (cardLink) cardLink.textContent = siteClean;
       if (RAW.meta?.lastUpdated) document.getElementById('meta-updated').textContent = RAW.meta.lastUpdated;
-      if (RAW.meta?.version) document.getElementById('meta-version').textContent = String(RAW.meta.version);
+      const verEl = document.getElementById('meta-version');
+      if (verEl && (RAW.meta?.dsVersion || RAW.meta?.version)) {
+        verEl.textContent = String(RAW.meta.dsVersion || RAW.meta.version);
+        if (RAW.meta?.dsVersion && RAW.meta?.version) verEl.title = `Timetable ${RAW.meta.version} · Date sheet ${RAW.meta.dsVersion}`;
+      }
       if (RAW.meta?.examType) {
         const examTitle = String(RAW.meta.examType).toUpperCase();
         const hasDateSheet = /date\s*sheet/i.test(examTitle);

@@ -108,6 +108,19 @@ def detect_exam_type(banner, filename=""):
     # Unknown banner: keep the raw banner text rather than a stale hardcoded label.
     return clean(banner) or "EXAMS"
 
+def extract_ds_version(filename):
+    """Pull the datesheet's own version from its filename, e.g.
+    'ds_Final Exam Date Sheet-Fall2026-stu-V1.6.xlsx' -> 'stu-V1.6'.
+    Loose 'V1.6' fallback for other namings; '' when no token exists (never guessed)."""
+    name = Path(filename).name
+    m = re.search(r"stu[-_ ]?v\.?(\d+(?:\.\d+)*)", name, re.I)
+    if m:
+        return f"stu-V{m.group(1)}"
+    m = re.search(r"[-_ ]v(\d+(?:\.\d+)*)(?:[-_ .]|$)", name + " ", re.I)
+    if m:
+        return f"v{m.group(1)}"
+    return ""
+
 def parse_datesheet(ds_path):
     wb = openpyxl.load_workbook(ds_path, data_only=True)
     ws = wb.active
@@ -176,6 +189,7 @@ if __name__ == "__main__":
         "site": "mythicheatsheet.netlify.app",
         "lastUpdated": now_str,
         "version": f"Fall 2026 FSC v{v_match.group(1)}" if v_match else "Fall 2026 FSC",
+        "dsVersion": extract_ds_version(ds_file),
         "examType": exam_type,
         "count": len(entries),
         "examCount": len(exams)
