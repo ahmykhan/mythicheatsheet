@@ -571,6 +571,7 @@
         repeating-linear-gradient(-45deg, transparent 0 8px, var(--card-art-strong) 8px 9.8px, transparent 9.8px 17px);
     }
     #capture-card tbody tr:nth-child(even) td { background: var(--card-row); }
+    #capture-card .c-link { margin-top: 20px; padding-top: 12px; border-top: 1px solid rgba(128,128,128,0.4); text-align: center; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.26em; opacity: 0.78; }
 
 
     #capture-card.card-mythic { --card-art: rgba(196,181,253,0.30); --card-art-strong: rgba(251,191,36,0.55); --card-row: rgba(165,180,252,0.055); --card-frame: #fbbf24; --card-frame-soft: rgba(196,181,253,0.6); background: linear-gradient(165deg, #171d38 0%, #0b1020 100%); color: #e8edf7; border: 2px solid var(--card-frame); box-shadow: inset 0 0 0 5px rgba(8,12,25,0.55), inset 0 0 0 6.4px var(--card-frame-soft), 0 30px 70px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08); }
@@ -973,6 +974,7 @@
         <div class="c-bar"></div>
         <div class="c-band" aria-hidden="true"></div>
         <table id="card-table"></table>
+        <div class="c-link" id="card-link">mythicheatsheet.netlify.app</div>
       </div>
     </div>
 
@@ -1313,6 +1315,9 @@
     window.addEventListener('DOMContentLoaded', () => {
       syncThemeUI();
       computeNextExam();
+      const siteClean = String(RAW.meta?.site || 'mythicheatsheet.netlify.app').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
+      const cardLink = document.getElementById('card-link');
+      if (cardLink) cardLink.textContent = siteClean;
       if (RAW.meta?.lastUpdated) document.getElementById('meta-updated').textContent = RAW.meta.lastUpdated;
       if (RAW.meta?.version) document.getElementById('meta-version').textContent = String(RAW.meta.version);
       if (RAW.meta?.examType) {
