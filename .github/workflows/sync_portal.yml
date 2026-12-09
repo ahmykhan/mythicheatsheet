@@ -51,9 +51,13 @@ jobs:
           # Note: update_site.py always stamps a fresh lastUpdated, so a
           # successful build ALWAYS produces a diff and is committed — the
           # site’s LAST UPDATED stamp refreshes on every workflow run.
+          # Deliberately NO [skip ci] here: Netlify ignores pushes whose
+          # commit message contains it, which left the live stamp stale.
+          # This workflow only runs on schedule/dispatch (never on push),
+          # so removing it cannot cause an infinite trigger loop.
           git add data.js
           if ! git diff --cached --quiet; then
-            git commit -m "Auto-update portal data ($DS_LATEST) [skip ci]"
+            git commit -m "Auto-update portal data ($DS_LATEST)"
             git pull --rebase origin main
             git push origin main
           else
