@@ -1,7 +1,7 @@
 window.TIMETABLE_DATA = {
   "meta": {
     "site": "mythicheatsheet.netlify.app",
-    "lastUpdated": "09 DECEMBER 2026 06:42 AM",
+    "lastUpdated": "09 DECEMBER 2026 03:32 PM",
     "version": "Fall 2026 FSC v1.1.5",
     "examType": "FINAL EXAMS",
     "count": 730,
@@ -9848,7 +9848,7 @@ window.TIMETABLE_DATA = {
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CV3002",
-      "course": "Plain and Reinforced Concrete-I"
+      "course": "Plain and Reinforced Concrete-I (2:30pm -5:30pm)"
     },
     {
       "date": "18-Dec-2026",
@@ -9862,7 +9862,7 @@ window.TIMETABLE_DATA = {
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "DL3004",
-      "course": "Data Warehousing and Business Intellligence - Lab"
+      "course": "Data Warehousing and Business Intellligence - Lab (2:30pm -5:30pm)"
     },
     {
       "date": "18-Dec-2026",
@@ -9876,7 +9876,7 @@ window.TIMETABLE_DATA = {
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CL1002*",
-      "course": "Programming Fundamentals - Lab (DS, CY)"
+      "course": "Programming Fundamentals - Lab (DS, CY) (2:30pm -5:30pm)"
     },
     {
       "date": "18-Dec-2026",
@@ -9890,7 +9890,7 @@ window.TIMETABLE_DATA = {
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CS5059",
-      "course": "Database System"
+      "course": "Database System (2:30pm -5:30pm)"
     },
     {
       "date": "18-Dec-2026",
@@ -9904,7 +9904,7 @@ window.TIMETABLE_DATA = {
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "SS3031",
-      "course": "Applied Linguistics Critical Reflection"
+      "course": "Applied Linguistics Critical Reflection (2:30pm -5:30pm)"
     },
     {
       "date": "18-Dec-2026",
@@ -9918,21 +9918,21 @@ window.TIMETABLE_DATA = {
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "MG1001",
-      "course": "Fundamentals of Management"
+      "course": "Fundamentals of Management (2:30pm -5:30pm)"
     },
     {
       "date": "18-Dec-2026",
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CL2006",
-      "course": "Operating Systems - Lab"
+      "course": "Operating Systems - Lab (2:30pm -5:30pm)"
     },
     {
       "date": "18-Dec-2026",
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CL2005",
-      "course": "Database Systems - Lab"
+      "course": "Database Systems - Lab (2:30pm -5:30pm)"
     },
     {
       "date": "19-Dec-2026",
@@ -10044,14 +10044,14 @@ window.TIMETABLE_DATA = {
       "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "SS5014",
-      "course": "Understanding of Holy Quran I/Comparative Study of Religions I"
+      "course": "Understanding of Holy Quran I/Comparative Study of Religions I &II"
     },
     {
       "date": "19-Dec-2026",
       "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "SS6007",
-      "course": "Understanding of Holy Quran I/Philosophy of Religions I"
+      "course": "Understanding of Holy Quran I/Philosophy of Religions I & II"
     },
     {
       "date": "21-Dec-2026",
@@ -10670,6 +10670,27 @@ window.TIMETABLE_DATA = {
       "course": "Engineering Management"
     },
     {
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
+      "slot": "1:00 - 4:00",
+      "code": "AI4009",
+      "course": "Generative AI"
+    },
+    {
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
+      "slot": "1:00 - 4:00",
+      "code": "CS6055",
+      "course": "Research Topics in Generative AI"
+    },
+    {
+      "date": "29-Dec-2026",
+      "day": "Tuesday",
+      "slot": "1:00 - 4:00",
+      "code": "AI5004",
+      "course": "Advanced Topics in Generative AI"
+    },
+    {
       "date": "30-Dec-2026",
       "day": "Wednesday",
       "slot": "09:00 - 12:00",
@@ -10715,8 +10736,8 @@ window.TIMETABLE_DATA = {
       "date": "30-Dec-2026",
       "day": "Wednesday",
       "slot": "09:00 - 12:00",
-      "code": "SS2043",
-      "course": "Civics and Community Engagement"
+      "code": "SS1013",
+      "course": "Ideology and Constitution of Pakistan"
     },
     {
       "date": "30-Dec-2026",
@@ -10728,9 +10749,23 @@ window.TIMETABLE_DATA = {
     {
       "date": "30-Dec-2026",
       "day": "Wednesday",
+      "slot": "09:00 - 12:00",
+      "code": "CS4044",
+      "course": "Fundamentals of Software Project Management"
+    },
+    {
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
       "slot": "1:00 - 4:00",
       "code": "CS1010",
       "course": "Computer Programming"
+    },
+    {
+      "date": "30-Dec-2026",
+      "day": "Wednesday",
+      "slot": "09:00 - 12:00",
+      "code": "SE4002",
+      "course": "Fundamentals of Software Project Management"
     },
     {
       "date": "30-Dec-2026",
@@ -10841,8 +10876,8 @@ window.TIMETABLE_DATA = {
       "date": "01-Jan-2027",
       "day": "Friday",
       "slot": "1:00 - 4:00",
-      "code": "CS4044",
-      "course": "Fundamentals of Software Project Management"
+      "code": "SS2043",
+      "course": "Civics and Community Engagement (2:30pm -5:30pm)"
     },
     {
       "date": "01-Jan-2027",
@@ -10856,7 +10891,7 @@ window.TIMETABLE_DATA = {
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "IO3031",
-      "course": "Introduction to Internet of Things"
+      "course": "Introduction to Internet of Things (2:30pm -5:30pm)"
     },
     {
       "date": "01-Jan-2027",
@@ -10870,7 +10905,7 @@ window.TIMETABLE_DATA = {
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "LG3003",
-      "course": "Basic Econometrics - Lab"
+      "course": "Basic Econometrics - Lab (2:30pm -5:30pm)"
     },
     {
       "date": "01-Jan-2027",
@@ -10883,8 +10918,8 @@ window.TIMETABLE_DATA = {
       "date": "01-Jan-2027",
       "day": "Friday",
       "slot": "1:00 - 4:00",
-      "code": "SE4002",
-      "course": "Fundamentals of Software Project Management"
+      "code": "CS2011",
+      "course": "Fundamentals of Databases (2:30pm -5:30pm)"
     },
     {
       "date": "01-Jan-2027",
@@ -10897,8 +10932,8 @@ window.TIMETABLE_DATA = {
       "date": "01-Jan-2027",
       "day": "Friday",
       "slot": "1:00 - 4:00",
-      "code": "SS1013",
-      "course": "Ideology and Constitution of Pakistan"
+      "code": "SS5005",
+      "course": "Research Methodology (2:30pm -5:30pm)"
     },
     {
       "date": "01-Jan-2027",
@@ -10911,43 +10946,8 @@ window.TIMETABLE_DATA = {
       "date": "01-Jan-2027",
       "day": "Friday",
       "slot": "1:00 - 4:00",
-      "code": "CS2011",
-      "course": "Fundamentals of Databases"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "1:00 - 4:00",
-      "code": "AI4009",
-      "course": "Generative AI"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "1:00 - 4:00",
-      "code": "CS6055",
-      "course": "Research Topics in Generative AI"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "1:00 - 4:00",
-      "code": "AI5004",
-      "course": "Advanced Topics in Generative AI"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "1:00 - 4:00",
-      "code": "SS5005",
-      "course": "Research Methodology"
-    },
-    {
-      "date": "01-Jan-2027",
-      "day": "Friday",
-      "slot": "1:00 - 4:00",
       "code": "CL2001*",
-      "course": "Data Structures - Lab (SE, DS, AI, CY)"
+      "course": "Data Structures - Lab (SE, DS, AI, CY) (2:30pm -5:30pm)"
     },
     {
       "date": "02-Jan-2027",
@@ -11059,7 +11059,7 @@ window.TIMETABLE_DATA = {
       "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "SS1021",
-      "course": "Understanding of Holy Quran I/Introduction to Major World Religions I"
+      "course": "Understanding of Holy Quran I/Introduction to Major World Religions I 7 II"
     },
     {
       "date": "04-Jan-2027",
@@ -11365,13 +11365,6 @@ window.TIMETABLE_DATA = {
     {
       "date": "07-Jan-2027",
       "day": "Thursday",
-      "slot": "1:00 - 4:00",
-      "code": "CS6048",
-      "course": "Advanced Topics in Information Security"
-    },
-    {
-      "date": "07-Jan-2027",
-      "day": "Thursday",
       "slot": "09:00 - 12:00",
       "code": "CS2003",
       "course": "Data Structures and Business Applications"
@@ -11380,8 +11373,8 @@ window.TIMETABLE_DATA = {
       "date": "07-Jan-2027",
       "day": "Thursday",
       "slot": "1:00 - 4:00",
-      "code": "CL2003",
-      "course": "Data Structures and Business Applications - Lab"
+      "code": "CS6048",
+      "course": "Advanced Topics in Information Security"
     },
     {
       "date": "07-Jan-2027",
@@ -11394,8 +11387,8 @@ window.TIMETABLE_DATA = {
       "date": "07-Jan-2027",
       "day": "Thursday",
       "slot": "1:00 - 4:00",
-      "code": "MG5055",
-      "course": "Ethics in Business Analytics"
+      "code": "CL2003",
+      "course": "Data Structures and Business Applications - Lab"
     },
     {
       "date": "07-Jan-2027",
@@ -11408,8 +11401,8 @@ window.TIMETABLE_DATA = {
       "date": "07-Jan-2027",
       "day": "Thursday",
       "slot": "1:00 - 4:00",
-      "code": "CY5005",
-      "course": "Applied Information Security"
+      "code": "MG5055",
+      "course": "Ethics in Business Analytics"
     },
     {
       "date": "07-Jan-2027",
@@ -11422,8 +11415,8 @@ window.TIMETABLE_DATA = {
       "date": "07-Jan-2027",
       "day": "Thursday",
       "slot": "1:00 - 4:00",
-      "code": "EE2007",
-      "course": "Data Communication and Networks"
+      "code": "CY5005",
+      "course": "Applied Information Security"
     },
     {
       "date": "07-Jan-2027",
@@ -11431,6 +11424,13 @@ window.TIMETABLE_DATA = {
       "slot": "09:00 - 12:00",
       "code": "CS4045",
       "course": "Deep Learning for Perception"
+    },
+    {
+      "date": "07-Jan-2027",
+      "day": "Thursday",
+      "slot": "1:00 - 4:00",
+      "code": "EE2007",
+      "course": "Data Communication and Networks"
     },
     {
       "date": "07-Jan-2027",
@@ -11451,7 +11451,7 @@ window.TIMETABLE_DATA = {
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "SS1015",
-      "course": "Pakistan Studies"
+      "course": "Pakistan Studies (2:30pm -5:30pm)"
     },
     {
       "date": "2027-01-08 00:00:00",
@@ -11465,14 +11465,14 @@ window.TIMETABLE_DATA = {
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "MT2004",
-      "course": "Business Math \u2013 II"
+      "course": "Business Math \u2013 II (2:30pm -5:30pm)"
     },
     {
       "date": "2027-01-08 00:00:00",
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CS3005",
-      "course": "Theory of Automata"
+      "course": "Theory of Automata (2:30pm -5:30pm)"
     }
   ]
 };
