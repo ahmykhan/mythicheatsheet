@@ -87,8 +87,6 @@
       --del-bg: rgba(248,113,113,0.09);
       --del-border: rgba(248,113,113,0.30);
       --font-display: "Space Grotesk", "Inter", sans-serif;
-      --art-stroke: #c4b5fd;
-      --art-opacity: 0.14;
       --rail-stroke: #b6a8f7;
       --rail-tint: rgba(21,28,52,0.55);
       --rail-opacity: 0.5;
@@ -160,8 +158,6 @@
       --del-bg: rgba(185,28,28,0.07);
       --del-border: rgba(185,28,28,0.3);
       --font-display: "Fraunces", Georgia, serif;
-      --art-stroke: #1c1917;
-      --art-opacity: 0.09;
       --rail-stroke: #8a4b3a;
       --rail-tint: rgba(87,68,28,0.09);
       --rail-opacity: 0.5;
@@ -236,8 +232,6 @@
       --del-bg: rgba(255,42,133,0.10);
       --del-border: rgba(255,42,133,0.35);
       --font-display: "Space Grotesk", "Inter", sans-serif;
-      --art-stroke: #ff5ea0;
-      --art-opacity: 0.17;
       --rail-stroke: #00f5d4;
       --rail-tint: rgba(45,8,69,0.6);
       --rail-opacity: 0.4;
@@ -311,8 +305,6 @@
       --del-bg: rgba(248,113,113,0.09);
       --del-border: rgba(248,113,113,0.3);
       --font-display: "Space Grotesk", "Inter", sans-serif;
-      --art-stroke: #6ee7b7;
-      --art-opacity: 0.15;
       --rail-stroke: #d4af37;
       --rail-tint: rgba(13,37,26,0.6);
       --rail-opacity: 0.45;
@@ -340,10 +332,6 @@
     ::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 6px; }
 
     /* ── Decorative artwork ─────────────────────────────── */
-    .bg-art { position: fixed; top: -70px; left: 50%; width: min(780px, 92vw); z-index: 0; pointer-events: none; opacity: var(--art-opacity); transform-origin: 50% 50%; animation: spinArt 240s linear infinite; }
-    .bg-art svg { width: 100%; height: auto; display: block; }
-    .bg-art * { stroke: var(--art-stroke); }
-    @keyframes spinArt { from { transform: translateX(-50%) rotate(0deg); } to { transform: translateX(-50%) rotate(360deg); } }
 
     .side-rail { position: fixed; top: 0; bottom: 0; width: 86px; z-index: 0; pointer-events: none; display: none; opacity: var(--rail-opacity); }
     @media (min-width: 1320px) { .side-rail { display: block; } }
@@ -551,17 +539,11 @@
 
     /* ── Card artwork: khatam watermark, lattice trim, corner ticks, row striping ── */
     /* Per-theme emblem art above the kicker */
-    .emblem { display: none; width: 98px; height: 98px; margin: -4px auto 2px; }
-    [data-theme="abyss"] .emblem-abyss,
-    [data-theme="parchment"] .emblem-parchment,
-    [data-theme="synthwave"] .emblem-synthwave,
-    [data-theme="grove"] .emblem-grove { display: block; }
-    /* Diamond nailhead studs straddling the frame corners */
-    .c-tick { position: absolute; width: 15px; height: 15px; z-index: 2; transform: rotate(45deg); background: var(--card-frame); border: 2px solid var(--card-frame-soft); border-radius: 4px; box-shadow: 0 0 14px var(--card-art-strong); }
-    .c-tick.tl { top: -8px; left: -8px; }
-    .c-tick.tr { top: -8px; right: -8px; }
-    .c-tick.bl { bottom: -8px; left: -8px; }
-    .c-tick.br { bottom: -8px; right: -8px; }
+    .emblem { display: none; width: 98px; height: 98px; margin: -2px auto 2px; }
+    #capture-card.card-mythic .emblem-abyss,
+    #capture-card.card-light .emblem-parchment,
+    #capture-card.card-synth .emblem-synthwave,
+    #capture-card.card-grove .emblem-grove { display: block; }
     .c-band {
       height: 15px; margin: 4px auto 2px; opacity: 0.9;
       -webkit-mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
@@ -630,11 +612,12 @@
     /* ── Print ──────────────────────────────────────────── */
     @media print {
       body { background: #fff; }
-      body::after, .bg-art, .side-rail { display: none !important; }
+      body::after, .side-rail { display: none !important; }
       .topbar, .hero, .tabs, .panel, .export-toolbar, .footer { display: none !important; }
       .app-shell { padding: 0; display: block; }
       #export-section { display: block !important; }
       #capture-card { box-shadow: none; border-radius: 0; }
+      #capture-card, #capture-card * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
 
   </style>
@@ -642,17 +625,6 @@
 <body>
 
   <!-- Decorative khatam star behind the hero -->
-  <div class="bg-art" aria-hidden="true">
-    <svg viewBox="0 0 100 100" fill="none">
-      <g stroke-width="0.6">
-        <rect x="22" y="22" width="56" height="56"/>
-        <rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/>
-        <circle cx="50" cy="50" r="27.5"/>
-        <circle cx="50" cy="50" r="38"/>
-        <polygon points="50.00,5.00 60.33,25.06 81.82,18.18 74.94,39.67 95.00,50.00 74.94,60.33 81.82,81.82 60.33,74.94 50.00,95.00 39.67,74.94 18.18,81.82 25.06,60.33 5.00,50.00 25.06,39.67 18.18,18.18 39.67,25.06"/>
-      </g>
-    </svg>
-  </div>
   <!-- Side ornament rails (desktop only) -->
   <div class="side-rail rail-left" aria-hidden="true">
     <div class="rail-line"></div>
@@ -901,73 +873,10 @@
       </div>
 
       <div id="capture-card" class="card-mythic">
-        <svg class="emblem emblem-abyss" viewBox="0 0 120 120" aria-hidden="true">
-          <ellipse cx="60" cy="109" rx="34" ry="3.4" fill="#000" opacity="0.32"/>
-          <path d="M60 3c-9 7-12.5 15.5-7.5 22.5 3-6 5.2-9.6 7.5-14.5 2.3 4.9 4.5 8.5 7.5 14.5C72.5 18.5 69 10 60 3z" fill="#fbbf24"/>
-          <path d="M33 56a27 27 0 0 1 54 0v9H33z" fill="#c7cbdb"/>
-          <path d="M33 56a27 27 0 0 1 54 0v4H33z" fill="#eef1f8" opacity="0.55"/>
-          <rect x="41" y="52.5" width="38" height="6" rx="3" fill="#171d38"/>
-          <circle cx="60" cy="55.5" r="1.15" fill="#fbbf24"/>
-          <rect x="51.5" y="68" width="17" height="5" fill="#8b93b8"/>
-          <circle cx="27" cy="86" r="6" fill="#c7cbdb"/><circle cx="93" cy="86" r="6" fill="#c7cbdb"/>
-          <path d="M25 106c3.5-21 16-29 35-29s31.5 8 35 29z" fill="#8b93b8"/>
-          <path d="M25 106c3.5-21 16-29 35-29v29z" fill="#aab1d2" opacity="0.65"/>
-          <circle cx="60" cy="94" r="4.6" fill="#fbbf24"/><circle cx="60" cy="94" r="2.1" fill="#f59e0b"/>
-          <g transform="rotate(22 88 58)">
-            <path d="M88 9l4.2 5.4V46L88 51.4 83.8 46V14.4z" fill="#eef1f8"/>
-            <rect x="77.5" y="49" width="21" height="4.6" rx="2.3" fill="#fbbf24"/>
-            <rect x="85.6" y="53.6" width="4.8" height="12" fill="#3a2c10"/>
-            <circle cx="88" cy="68.6" r="2.7" fill="#fbbf24"/>
-          </g>
-        </svg>
-        <svg class="emblem emblem-parchment" viewBox="0 0 120 120" aria-hidden="true">
-          <ellipse cx="60" cy="110" rx="36" ry="3.4" fill="#1c1917" opacity="0.18"/>
-          <circle cx="24" cy="103" r="2" fill="#0f766e"/><circle cx="96" cy="103" r="2" fill="#0f766e"/>
-          <path d="M60 34 L88 106 L32 106 Z" fill="#b91c1c"/>
-          <path d="M60 34 L73 106 L47 106 Z" fill="#9f1a1a" opacity="0.85"/>
-          <path d="M38.5 96 L81.5 96 L85 103 L35 103 Z" fill="#0f766e"/>
-          <rect x="51" y="57" width="18" height="4.4" fill="#e3b93f"/>
-          <circle cx="60" cy="23" r="11.6" fill="#f6cfa6"/>
-          <path d="M48.4 22.5a11.6 11.6 0 0 1 23.2 0l-1.9 2.6a13.5 13.5 0 0 0-19.4 0z" fill="#3f2d20"/>
-          <circle cx="60" cy="8.2" r="5.2" fill="#3f2d20"/>
-          <path d="M49.5 13.5 L53.8 5 L58.6 11.6 L60.2 3.4 L61.8 11.6 L66.2 5 L70.5 13.5 Z" fill="#e3b93f"/>
-          <circle cx="55.4" cy="23.5" r="1.15" fill="#1c1917"/><circle cx="64.6" cy="23.5" r="1.15" fill="#1c1917"/>
-          <path d="M56.6 27.6 Q60 29.9 63.4 27.6" stroke="#1c1917" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <circle cx="51.2" cy="26.4" r="1.5" fill="#e07856" opacity="0.55"/><circle cx="68.8" cy="26.4" r="1.5" fill="#e07856" opacity="0.55"/>
-        </svg>
-        <svg class="emblem emblem-synthwave" viewBox="0 0 120 120" aria-hidden="true">
-          <ellipse cx="60" cy="112" rx="36" ry="2.6" fill="none" stroke="#ff2a85" stroke-width="1.6" opacity="0.7"/>
-          <line x1="60" y1="6" x2="60" y2="17" stroke="#00f5d4" stroke-width="2"/>
-          <circle cx="60" cy="5" r="3.4" fill="#ff2a85"/><circle cx="60" cy="5" r="6.5" fill="#ff2a85" opacity="0.35"/>
-          <rect x="29" y="18" width="62" height="40" rx="11" fill="#241245" stroke="#00f5d4" stroke-width="2"/>
-          <rect x="38" y="29" width="44" height="16" rx="8" fill="#0f021f"/>
-          <rect x="45" y="34.5" width="7.5" height="5.5" rx="2.6" fill="#ff2a85"/>
-          <rect x="67.5" y="34.5" width="7.5" height="5.5" rx="2.6" fill="#ff2a85"/>
-          <line x1="52" y1="52" x2="68" y2="52" stroke="#00f5d4" stroke-width="1.6" opacity="0.75"/>
-          <rect x="52" y="58" width="16" height="4.5" fill="#00f5d4" opacity="0.85"/>
-          <rect x="33" y="63" width="54" height="38" rx="10" fill="#2a0f4d" stroke="#00f5d4" stroke-width="1.6"/>
-          <circle cx="60" cy="81" r="7.4" fill="none" stroke="#00f5d4" stroke-width="2"/><circle cx="60" cy="81" r="2.6" fill="#ff2a85"/>
-          <circle cx="42" cy="70" r="1.7" fill="#ff2a85"/><circle cx="78" cy="70" r="1.7" fill="#00f5d4"/>
-          <rect x="24" y="67" width="7" height="22" rx="3.5" fill="#241245" stroke="#00f5d4" stroke-width="1.3"/>
-          <rect x="89" y="67" width="7" height="22" rx="3.5" fill="#241245" stroke="#00f5d4" stroke-width="1.3"/>
-          <rect x="45" y="101" width="8.5" height="9" fill="#241245" stroke="#00f5d4" stroke-width="1.3"/>
-          <rect x="66.5" y="101" width="8.5" height="9" fill="#241245" stroke="#00f5d4" stroke-width="1.3"/>
-        </svg>
-        <i class="c-tick tl" aria-hidden="true"></i><i class="c-tick tr" aria-hidden="true"></i><i class="c-tick bl" aria-hidden="true"></i><i class="c-tick br" aria-hidden="true"></i>
-        <svg class="emblem emblem-grove" viewBox="0 0 120 120" aria-hidden="true">
-          <ellipse cx="60" cy="110" rx="37" ry="3.4" fill="#000" opacity="0.32"/>
-          <path d="M17 46 L26 72 L8 72 Z" fill="#0f3a24"/><rect x="15" y="70" width="4.4" height="8" fill="#0f3a24"/>
-          <path d="M101 56 L108 76 L94 76 Z" fill="#0f3a24"/><rect x="99.4" y="74" width="3.6" height="7" fill="#0f3a24"/>
-          <path d="M31 88 C19 86 10 93 6 100 C19 99.5 28 97.5 37 94 Z" fill="#2ea37c"/>
-          <ellipse cx="58" cy="88" rx="27" ry="14" fill="#2ea37c"/>
-          <ellipse cx="58" cy="93" rx="19" ry="8.5" fill="#6ee7b7" opacity="0.8"/>
-          <path d="M75 82 C78 62 74 46 66 35 L74.5 30.5 C85 43.5 89.5 63 88 84 Z" fill="#2ea37c"/>
-          <ellipse cx="65.5" cy="28.5" rx="8.6" ry="6.2" fill="#34d399" transform="rotate(-14 65.5 28.5)"/>
-          <circle cx="68.6" cy="27.2" r="1.15" fill="#04120c"/>
-          <path d="M61.4 30.6 Q64 32.4 66.6 31.2" stroke="#04120c" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-          <rect x="38" y="97" width="6.5" height="12" rx="3" fill="#1f7a54"/><rect x="52" y="99" width="6.5" height="11" rx="3" fill="#1f7a54"/><rect x="66" y="99" width="6.5" height="11" rx="3" fill="#1f7a54"/><rect x="79" y="97" width="6.5" height="12" rx="3" fill="#1f7a54"/>
-          <circle cx="48" cy="79.5" r="1.8" fill="#d4af37"/><circle cx="58" cy="75.5" r="1.5" fill="#d4af37"/><circle cx="68" cy="79.5" r="1.8" fill="#d4af37"/>
-        </svg>
+        <img class="emblem emblem-abyss" alt="" aria-hidden="true" width="98" height="98" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5OCIgaGVpZ2h0PSI5OCIgdmlld0JveD0iMCAwIDEyMCAxMjAiPgogICAgICAgICAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTA5IiByeD0iMzQiIHJ5PSIzLjQiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMzIiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik02MCAzYy05IDctMTIuNSAxNS41LTcuNSAyMi41IDMtNiA1LjItOS42IDcuNS0xNC41IDIuMyA0LjkgNC41IDguNSA3LjUgMTQuNUM3Mi41IDE4LjUgNjkgMTAgNjAgM3oiIGZpbGw9IiNmYmJmMjQiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik0zMyA1NmEyNyAyNyAwIDAgMSA1NCAwdjlIMzN6IiBmaWxsPSIjYzdjYmRiIi8+CiAgICAgICAgICA8cGF0aCBkPSJNMzMgNTZhMjcgMjcgMCAwIDEgNTQgMHY0SDMzeiIgZmlsbD0iI2VlZjFmOCIgb3BhY2l0eT0iMC41NSIvPgogICAgICAgICAgPHJlY3QgeD0iNDEiIHk9IjUyLjUiIHdpZHRoPSIzOCIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iIzE3MWQzOCIvPgogICAgICAgICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI1NS41IiByPSIxLjE1IiBmaWxsPSIjZmJiZjI0Ii8+CiAgICAgICAgICA8cmVjdCB4PSI1MS41IiB5PSI2OCIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUiIGZpbGw9IiM4YjkzYjgiLz4KICAgICAgICAgIDxjaXJjbGUgY3g9IjI3IiBjeT0iODYiIHI9IjYiIGZpbGw9IiNjN2NiZGIiLz48Y2lyY2xlIGN4PSI5MyIgY3k9Ijg2IiByPSI2IiBmaWxsPSIjYzdjYmRiIi8+CiAgICAgICAgICA8cGF0aCBkPSJNMjUgMTA2YzMuNS0yMSAxNi0yOSAzNS0yOXMzMS41IDggMzUgMjl6IiBmaWxsPSIjOGI5M2I4Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNMjUgMTA2YzMuNS0yMSAxNi0yOSAzNS0yOXYyOXoiIGZpbGw9IiNhYWIxZDIiIG9wYWNpdHk9IjAuNjUiLz4KICAgICAgICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iOTQiIHI9IjQuNiIgZmlsbD0iI2ZiYmYyNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iOTQiIHI9IjIuMSIgZmlsbD0iI2Y1OWUwYiIvPgogICAgICAgICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoMjIgODggNTgpIj4KICAgICAgICAgICAgPHBhdGggZD0iTTg4IDlsNC4yIDUuNFY0Nkw4OCA1MS40IDgzLjggNDZWMTQuNHoiIGZpbGw9IiNlZWYxZjgiLz4KICAgICAgICAgICAgPHJlY3QgeD0iNzcuNSIgeT0iNDkiIHdpZHRoPSIyMSIgaGVpZ2h0PSI0LjYiIHJ4PSIyLjMiIGZpbGw9IiNmYmJmMjQiLz4KICAgICAgICAgICAgPHJlY3QgeD0iODUuNiIgeT0iNTMuNiIgd2lkdGg9IjQuOCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzNhMmMxMCIvPgogICAgICAgICAgICA8Y2lyY2xlIGN4PSI4OCIgY3k9IjY4LjYiIHI9IjIuNyIgZmlsbD0iI2ZiYmYyNCIvPgogICAgICAgICAgPC9nPgogICAgICAgIDwvc3ZnPg==">
+        <img class="emblem emblem-parchment" alt="" aria-hidden="true" width="98" height="98" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5OCIgaGVpZ2h0PSI5OCIgdmlld0JveD0iMCAwIDEyMCAxMjAiPgogICAgICAgICAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTEwIiByeD0iMzYiIHJ5PSIzLjQiIGZpbGw9IiMxYzE5MTciIG9wYWNpdHk9IjAuMTgiLz4KICAgICAgICAgIDxjaXJjbGUgY3g9IjI0IiBjeT0iMTAzIiByPSIyIiBmaWxsPSIjMGY3NjZlIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSIxMDMiIHI9IjIiIGZpbGw9IiMwZjc2NmUiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik02MCAzNCBMODggMTA2IEwzMiAxMDYgWiIgZmlsbD0iI2I5MWMxYyIvPgogICAgICAgICAgPHBhdGggZD0iTTYwIDM0IEw3MyAxMDYgTDQ3IDEwNiBaIiBmaWxsPSIjOWYxYTFhIiBvcGFjaXR5PSIwLjg1Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNMzguNSA5NiBMODEuNSA5NiBMODUgMTAzIEwzNSAxMDMgWiIgZmlsbD0iIzBmNzY2ZSIvPgogICAgICAgICAgPHJlY3QgeD0iNTEiIHk9IjU3IiB3aWR0aD0iMTgiIGhlaWdodD0iNC40IiBmaWxsPSIjZTNiOTNmIi8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjIzIiByPSIxMS42IiBmaWxsPSIjZjZjZmE2Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNNDguNCAyMi41YTExLjYgMTEuNiAwIDAgMSAyMy4yIDBsLTEuOSAyLjZhMTMuNSAxMy41IDAgMCAwLTE5LjQgMHoiIGZpbGw9IiMzZjJkMjAiLz4KICAgICAgICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iOC4yIiByPSI1LjIiIGZpbGw9IiMzZjJkMjAiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik00OS41IDEzLjUgTDUzLjggNSBMNTguNiAxMS42IEw2MC4yIDMuNCBMNjEuOCAxMS42IEw2Ni4yIDUgTDcwLjUgMTMuNSBaIiBmaWxsPSIjZTNiOTNmIi8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI1NS40IiBjeT0iMjMuNSIgcj0iMS4xNSIgZmlsbD0iIzFjMTkxNyIvPjxjaXJjbGUgY3g9IjY0LjYiIGN5PSIyMy41IiByPSIxLjE1IiBmaWxsPSIjMWMxOTE3Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNNTYuNiAyNy42IFE2MCAyOS45IDYzLjQgMjcuNiIgc3Ryb2tlPSIjMWMxOTE3IiBzdHJva2Utd2lkdGg9IjEuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI1MS4yIiBjeT0iMjYuNCIgcj0iMS41IiBmaWxsPSIjZTA3ODU2IiBvcGFjaXR5PSIwLjU1Ii8+PGNpcmNsZSBjeD0iNjguOCIgY3k9IjI2LjQiIHI9IjEuNSIgZmlsbD0iI2UwNzg1NiIgb3BhY2l0eT0iMC41NSIvPgogICAgICAgIDwvc3ZnPg==">
+        <img class="emblem emblem-synthwave" alt="" aria-hidden="true" width="98" height="98" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5OCIgaGVpZ2h0PSI5OCIgdmlld0JveD0iMCAwIDEyMCAxMjAiPgogICAgICAgICAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTEyIiByeD0iMzYiIHJ5PSIyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmMmE4NSIgc3Ryb2tlLXdpZHRoPSIxLjYiIG9wYWNpdHk9IjAuNyIvPgogICAgICAgICAgPGxpbmUgeDE9IjYwIiB5MT0iNiIgeDI9IjYwIiB5Mj0iMTciIHN0cm9rZT0iIzAwZjVkNCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjUiIHI9IjMuNCIgZmlsbD0iI2ZmMmE4NSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNSIgcj0iNi41IiBmaWxsPSIjZmYyYTg1IiBvcGFjaXR5PSIwLjM1Ii8+CiAgICAgICAgICA8cmVjdCB4PSIyOSIgeT0iMTgiIHdpZHRoPSI2MiIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSIjMjQxMjQ1IiBzdHJva2U9IiMwMGY1ZDQiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICAgICAgPHJlY3QgeD0iMzgiIHk9IjI5IiB3aWR0aD0iNDQiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjMGYwMjFmIi8+CiAgICAgICAgICA8cmVjdCB4PSI0NSIgeT0iMzQuNSIgd2lkdGg9IjcuNSIgaGVpZ2h0PSI1LjUiIHJ4PSIyLjYiIGZpbGw9IiNmZjJhODUiLz4KICAgICAgICAgIDxyZWN0IHg9IjY3LjUiIHk9IjM0LjUiIHdpZHRoPSI3LjUiIGhlaWdodD0iNS41IiByeD0iMi42IiBmaWxsPSIjZmYyYTg1Ii8+CiAgICAgICAgICA8bGluZSB4MT0iNTIiIHkxPSI1MiIgeDI9IjY4IiB5Mj0iNTIiIHN0cm9rZT0iIzAwZjVkNCIgc3Ryb2tlLXdpZHRoPSIxLjYiIG9wYWNpdHk9IjAuNzUiLz4KICAgICAgICAgIDxyZWN0IHg9IjUyIiB5PSI1OCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjQuNSIgZmlsbD0iIzAwZjVkNCIgb3BhY2l0eT0iMC44NSIvPgogICAgICAgICAgPHJlY3QgeD0iMzMiIHk9IjYzIiB3aWR0aD0iNTQiIGhlaWdodD0iMzgiIHJ4PSIxMCIgZmlsbD0iIzJhMGY0ZCIgc3Ryb2tlPSIjMDBmNWQ0IiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgICAgICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI4MSIgcj0iNy40IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMGY1ZDQiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iODEiIHI9IjIuNiIgZmlsbD0iI2ZmMmE4NSIvPgogICAgICAgICAgPGNpcmNsZSBjeD0iNDIiIGN5PSI3MCIgcj0iMS43IiBmaWxsPSIjZmYyYTg1Ii8+PGNpcmNsZSBjeD0iNzgiIGN5PSI3MCIgcj0iMS43IiBmaWxsPSIjMDBmNWQ0Ii8+CiAgICAgICAgICA8cmVjdCB4PSIyNCIgeT0iNjciIHdpZHRoPSI3IiBoZWlnaHQ9IjIyIiByeD0iMy41IiBmaWxsPSIjMjQxMjQ1IiBzdHJva2U9IiMwMGY1ZDQiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgICAgICAgICA8cmVjdCB4PSI4OSIgeT0iNjciIHdpZHRoPSI3IiBoZWlnaHQ9IjIyIiByeD0iMy41IiBmaWxsPSIjMjQxMjQ1IiBzdHJva2U9IiMwMGY1ZDQiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgICAgICAgICA8cmVjdCB4PSI0NSIgeT0iMTAxIiB3aWR0aD0iOC41IiBoZWlnaHQ9IjkiIGZpbGw9IiMyNDEyNDUiIHN0cm9rZT0iIzAwZjVkNCIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KICAgICAgICAgIDxyZWN0IHg9IjY2LjUiIHk9IjEwMSIgd2lkdGg9IjguNSIgaGVpZ2h0PSI5IiBmaWxsPSIjMjQxMjQ1IiBzdHJva2U9IiMwMGY1ZDQiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgICAgICAgPC9zdmc+">
+        <img class="emblem emblem-grove" alt="" aria-hidden="true" width="98" height="98" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5OCIgaGVpZ2h0PSI5OCIgdmlld0JveD0iMCAwIDEyMCAxMjAiPgogICAgICAgICAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTEwIiByeD0iMzciIHJ5PSIzLjQiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMzIiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik0xNyA0NiBMMjYgNzIgTDggNzIgWiIgZmlsbD0iIzBmM2EyNCIvPjxyZWN0IHg9IjE1IiB5PSI3MCIgd2lkdGg9IjQuNCIgaGVpZ2h0PSI4IiBmaWxsPSIjMGYzYTI0Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNMTAxIDU2IEwxMDggNzYgTDk0IDc2IFoiIGZpbGw9IiMwZjNhMjQiLz48cmVjdCB4PSI5OS40IiB5PSI3NCIgd2lkdGg9IjMuNiIgaGVpZ2h0PSI3IiBmaWxsPSIjMGYzYTI0Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNMzEgODggQzE5IDg2IDEwIDkzIDYgMTAwIEMxOSA5OS41IDI4IDk3LjUgMzcgOTQgWiIgZmlsbD0iIzJlYTM3YyIvPgogICAgICAgICAgPGVsbGlwc2UgY3g9IjU4IiBjeT0iODgiIHJ4PSIyNyIgcnk9IjE0IiBmaWxsPSIjMmVhMzdjIi8+CiAgICAgICAgICA8ZWxsaXBzZSBjeD0iNTgiIGN5PSI5MyIgcng9IjE5IiByeT0iOC41IiBmaWxsPSIjNmVlN2I3IiBvcGFjaXR5PSIwLjgiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik03NSA4MiBDNzggNjIgNzQgNDYgNjYgMzUgTDc0LjUgMzAuNSBDODUgNDMuNSA4OS41IDYzIDg4IDg0IFoiIGZpbGw9IiMyZWEzN2MiLz4KICAgICAgICAgIDxlbGxpcHNlIGN4PSI2NS41IiBjeT0iMjguNSIgcng9IjguNiIgcnk9IjYuMiIgZmlsbD0iIzM0ZDM5OSIgdHJhbnNmb3JtPSJyb3RhdGUoLTE0IDY1LjUgMjguNSkiLz4KICAgICAgICAgIDxjaXJjbGUgY3g9IjY4LjYiIGN5PSIyNy4yIiByPSIxLjE1IiBmaWxsPSIjMDQxMjBjIi8+CiAgICAgICAgICA8cGF0aCBkPSJNNjEuNCAzMC42IFE2NCAzMi40IDY2LjYgMzEuMiIgc3Ryb2tlPSIjMDQxMjBjIiBzdHJva2Utd2lkdGg9IjEuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgICAgICA8cmVjdCB4PSIzOCIgeT0iOTciIHdpZHRoPSI2LjUiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMWY3YTU0Ii8+PHJlY3QgeD0iNTIiIHk9Ijk5IiB3aWR0aD0iNi41IiBoZWlnaHQ9IjExIiByeD0iMyIgZmlsbD0iIzFmN2E1NCIvPjxyZWN0IHg9IjY2IiB5PSI5OSIgd2lkdGg9IjYuNSIgaGVpZ2h0PSIxMSIgcng9IjMiIGZpbGw9IiMxZjdhNTQiLz48cmVjdCB4PSI3OSIgeT0iOTciIHdpZHRoPSI2LjUiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMWY3YTU0Ii8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI0OCIgY3k9Ijc5LjUiIHI9IjEuOCIgZmlsbD0iI2Q0YWYzNyIvPjxjaXJjbGUgY3g9IjU4IiBjeT0iNzUuNSIgcj0iMS41IiBmaWxsPSIjZDRhZjM3Ii8+PGNpcmNsZSBjeD0iNjgiIGN5PSI3OS41IiByPSIxLjgiIGZpbGw9IiNkNGFmMzciLz4KICAgICAgICA8L3N2Zz4=">
         <div class="c-kicker">Fall 2026</div>
         <div class="c-title" id="card-heading">BDS-5A</div>
         <div class="c-sub" id="card-subheading">Total Enrolled: 14 Credit Hours</div>
