@@ -388,8 +388,7 @@
     .sw-grove { background: linear-gradient(135deg, #d4af37 0%, #34d399 38%, #04120c 90%); }
 
     /* ── Hero ────────────────────────────────────────────── */
-    .hero { position: relative; padding: 56px 16px 8px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 26px; align-items: center; max-width: 1160px; margin: 0 auto; }
-    .hero-copy { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+    .hero { position: relative; text-align: center; padding: 56px 16px 8px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .hero::before {
       content: ""; position: absolute; top: 6%; left: 50%; transform: translateX(-50%);
       width: 640px; height: 310px; z-index: -1; pointer-events: none; background: var(--hero-ember); filter: blur(30px);
@@ -409,26 +408,6 @@
       filter: drop-shadow(0 6px 34px var(--hero-glow));
     }
     .lede { font-size: 1rem; line-height: 1.65; color: var(--muted); max-width: 580px; }
-
-    .hero-art { position: relative; margin: 0; }
-    .hero-art img {
-      display: block; width: 100%; height: min(440px, 46vw); object-fit: cover; object-position: center 38%;
-      border-radius: 22px; border: 1px solid var(--border-strong);
-      box-shadow: 0 40px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.05) inset, 0 0 110px var(--hero-glow);
-      animation: heroFloat 9s ease-in-out infinite;
-    }
-    .hero-art figcaption {
-      position: absolute; left: 14px; bottom: 14px; padding: 7px 13px; border-radius: 999px;
-      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-      color: #fde68a; background: rgba(10,14,26,0.72); border: 1px solid rgba(253,230,138,0.35);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    }
-    @keyframes heroFloat { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -14px, 0); } }
-    @media (max-width: 1024px) {
-      .hero { grid-template-columns: 1fr; max-width: 720px; }
-      .hero-art { order: 2; }
-      .hero-art img { height: 300px; object-position: center 35%; }
-    }
 
     .next-exam {
       display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 12px;
@@ -549,7 +528,6 @@
 
     /* ── Export ─────────────────────────────────────────── */
     .export-wrap { display: flex; flex-direction: column; gap: 14px; }
-    #mascot-segmented { flex-wrap: wrap; }
     .export-toolbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
       background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
@@ -577,12 +555,6 @@
     #capture-card td { padding: 10px 12px; font-size: 0.83rem; line-height: 1.4; }
 
     /* ── Card artwork: khatam watermark, lattice trim, corner ticks, row striping ── */
-    /* Per-theme emblem art above the kicker */
-    .emblem { display: none; width: 100%; height: 132px; object-fit: cover; object-position: center 20%; border-radius: 14px; border: 1px solid var(--card-frame-soft); box-shadow: 0 14px 38px rgba(0,0,0,0.38); margin-bottom: 14px; }
-    #capture-card[data-mascot="abyss"] .emblem-abyss,
-    #capture-card[data-mascot="parchment"] .emblem-parchment,
-    #capture-card[data-mascot="synthwave"] .emblem-synthwave,
-    #capture-card[data-mascot="grove"] .emblem-grove { display: block; }
     .c-band {
       height: 15px; margin: 4px auto 2px; opacity: 0.9;
       -webkit-mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
@@ -660,7 +632,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .blob, .stars, .hero-art img, .eyebrow .dot { animation: none !important; }
+      .blob, .stars, .eyebrow .dot { animation: none !important; }
     }
   </style>
 </head>
@@ -744,7 +716,6 @@
 
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-copy">
       <span class="eyebrow"><span class="dot"></span>Fall 2026 · Timetable &amp; Exam Sheets</span>
       <h1>Your timetable &amp; exam sheet,<br /><span class="accent">sorted in one click.</span></h1>
       <p class="lede">Pick your section and get your routine instantly — or build a custom one across sections and auto-fill your exam date sheet straight from your timetable.</p>
@@ -768,11 +739,6 @@
           <span class="stat-value exam" id="meta-exam-badge">FINAL EXAMS</span>
         </div>
       </div>
-      </div>
-      <figure class="hero-art" aria-hidden="true">
-        <img src="assets/hero-study.jpg" alt="" width="928" height="1152" />
-        <figcaption>The night before exams</figcaption>
-      </figure>
     </section>
 
     <!-- Mode tabs -->
@@ -913,16 +879,6 @@
           </div>
         </div>
         <div class="toolbar-group">
-          <span class="toolbar-label">Mascot</span>
-          <div class="segmented" id="mascot-segmented" role="group" aria-label="Card mascot">
-            <button class="active" data-mascot="" onclick="setMascot(null, this)">Auto</button>
-            <button data-mascot="abyss" onclick="setMascot('abyss', this)">Knight</button>
-            <button data-mascot="parchment" onclick="setMascot('parchment', this)">Princess</button>
-            <button data-mascot="synthwave" onclick="setMascot('synthwave', this)">Robot</button>
-            <button data-mascot="grove" onclick="setMascot('grove', this)">Dino</button>
-          </div>
-        </div>
-        <div class="toolbar-group">
           <button class="btn-ghost" onclick="downloadCardPNG()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Download PNG
@@ -935,10 +891,6 @@
       </div>
 
       <div id="capture-card" class="card-mythic">
-        <img class="emblem emblem-abyss" alt="" aria-hidden="true" src="assets/mascot-midnight.jpg" />
-        <img class="emblem emblem-parchment" alt="" aria-hidden="true" src="assets/mascot-paper.jpg" />
-        <img class="emblem emblem-synthwave" alt="" aria-hidden="true" src="assets/mascot-synthwave.jpg" />
-        <img class="emblem emblem-grove" alt="" aria-hidden="true" src="assets/mascot-grove.jpg" />
         <div class="c-kicker">Fall 2026</div>
         <div class="c-title" id="card-heading">BDS-5A</div>
         <div class="c-sub" id="card-subheading">Total Enrolled: 14 Credit Hours</div>
@@ -1224,31 +1176,9 @@
     const THEME_CARD_MAP = { abyss: 'card-mythic', parchment: 'card-light', synthwave: 'card-synth', grove: 'card-grove' };
     const VALID_THEMES = Object.keys(THEME_CARD_MAP);
 
-    const CARD_MASCOT = { 'card-mythic': 'abyss', 'card-light': 'parchment', 'card-synth': 'synthwave', 'card-grove': 'grove' };
-    let mascotOverride = null;
-    try { mascotOverride = localStorage.getItem('mythic-mascot') || null; } catch (e) {}
-    if (mascotOverride && !Object.values(CARD_MASCOT).includes(mascotOverride)) mascotOverride = null;
-
-    function applyMascot() {
-      const card = document.getElementById('capture-card');
-      if (!card) return;
-      const cardCls = [...card.classList].find(c => CARD_MASCOT[c]) || 'card-mythic';
-      card.dataset.mascot = mascotOverride || CARD_MASCOT[cardCls];
-      document.querySelectorAll('#mascot-segmented button').forEach(b => {
-        b.classList.toggle('active', (b.dataset.mascot || null) === mascotOverride);
-      });
-    }
-
-    function setMascot(name, btn) {
-      mascotOverride = name || null;
-      try { mascotOverride ? localStorage.setItem('mythic-mascot', mascotOverride) : localStorage.removeItem('mythic-mascot'); } catch (e) {}
-      applyMascot();
-    }
-
     function syncCardUI(card) {
       document.getElementById('capture-card').className = card;
       document.querySelectorAll('#theme-segmented button').forEach(b => b.classList.toggle('active', b.dataset.card === card));
-      applyMascot();
     }
 
     function setCardStyle(cls, btn) {
