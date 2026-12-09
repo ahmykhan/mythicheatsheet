@@ -20,6 +20,7 @@
     /* ═══════════════ THEME TOKENS ═══════════════ */
     :root, [data-theme="abyss"] {
       color-scheme: dark;
+      --aurora-a: rgba(124,58,237,0.40); --aurora-b: rgba(251,191,36,0.24); --star-dot: #ffffff;
       --bg-image:
         radial-gradient(1100px 750px at 12% -12%, rgba(139,92,246,0.30), transparent 55%),
         radial-gradient(950px 650px at 88% -6%, rgba(245,158,11,0.20), transparent 55%),
@@ -94,6 +95,7 @@
 
     [data-theme="parchment"] {
       color-scheme: light;
+      --aurora-a: rgba(185,28,28,0.16); --aurora-b: rgba(15,118,110,0.16); --star-dot: rgba(87,54,24,0.60);
       --bg-image:
         radial-gradient(circle, rgba(28,25,23,0.055) 1px, transparent 1px) 0 0 / 20px 20px,
         linear-gradient(180deg, #f8f3e7 0%, #f2ecdc 100%);
@@ -164,6 +166,7 @@
     }
 
     [data-theme="synthwave"] {
+      --aurora-a: rgba(255,42,133,0.34); --aurora-b: rgba(0,245,212,0.24); --star-dot: #ffffff;
       color-scheme: dark;
       --bg-image:
         radial-gradient(ellipse 95% 55% at 50% 112%, rgba(255,42,133,0.42), transparent 62%),
@@ -238,6 +241,7 @@
     }
 
     [data-theme="grove"] {
+      --aurora-a: rgba(52,211,153,0.26); --aurora-b: rgba(212,175,55,0.22); --star-dot: #ecfdf5;
       color-scheme: dark;
       --bg-image:
         radial-gradient(1000px 700px at 14% -12%, rgba(16,185,129,0.22), transparent 55%),
@@ -331,6 +335,19 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 6px; }
 
+    /* ── Living backdrop: drifting aurora washes + twinkling stars (above the static gradients) ── */
+    .bg-ambience { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(80px); will-change: transform; }
+    .blob-1 { width: 54vw; height: 54vw; top: -16vw; left: -17vw; background: radial-gradient(circle at 45% 45%, var(--aurora-a), transparent 62%); animation: drift1 25s ease-in-out infinite alternate; }
+    .blob-2 { width: 48vw; height: 48vw; bottom: -17vw; right: -15vw; background: radial-gradient(circle at 55% 55%, var(--aurora-b), transparent 62%); animation: drift2 30s ease-in-out infinite alternate; }
+    .blob-3 { width: 30vw; height: 30vw; top: 32%; left: 58%; background: radial-gradient(circle at 50% 50%, var(--aurora-a), transparent 65%); opacity: 0.6; animation: drift1 34s ease-in-out infinite alternate-reverse; }
+    .stars { position: absolute; inset: -60px; background-repeat: repeat; animation: twinkle 5.5s ease-in-out infinite; }
+    .stars.s1 { background-image: radial-gradient(1.7px 1.7px at 12% 22%, var(--star-dot) 45%, transparent 55%), radial-gradient(1.2px 1.2px at 31% 67%, var(--star-dot) 45%, transparent 55%), radial-gradient(2px 2px at 47% 12%, var(--star-dot) 45%, transparent 55%), radial-gradient(1.3px 1.3px at 63% 38%, var(--star-dot) 45%, transparent 55%), radial-gradient(1.8px 1.8px at 78% 74%, var(--star-dot) 45%, transparent 55%), radial-gradient(1.1px 1.1px at 88% 18%, var(--star-dot) 45%, transparent 55%), radial-gradient(1.5px 1.5px at 22% 84%, var(--star-dot) 45%, transparent 55%); }
+    .stars.s2 { background-image: radial-gradient(1.2px 1.2px at 18% 44%, var(--star-dot) 45%, transparent 55%), radial-gradient(1.9px 1.9px at 40% 26%, var(--star-dot) 45%, transparent 55%), radial-gradient(1.1px 1.1px at 55% 78%, var(--star-dot) 45%, transparent 55%), radial-gradient(1.6px 1.6px at 70% 58%, var(--star-dot) 45%, transparent 55%), radial-gradient(2.1px 2.1px at 84% 34%, var(--star-dot) 45%, transparent 55%), radial-gradient(1.3px 1.3px at 92% 82%, var(--star-dot) 45%, transparent 55%); animation-delay: -2.75s; }
+    @keyframes drift1 { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(7vw, 5vh, 0) scale(1.18); } }
+    @keyframes drift2 { from { transform: translate3d(0, 0, 0) scale(1.12); } to { transform: translate3d(-6vw, -6vh, 0) scale(1); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.16; } 50% { opacity: 0.6; } }
+
     /* ── Decorative artwork ─────────────────────────────── */
 
     .side-rail { position: fixed; top: 0; bottom: 0; width: 86px; z-index: 0; pointer-events: none; display: none; opacity: var(--rail-opacity); }
@@ -371,7 +388,8 @@
     .sw-grove { background: linear-gradient(135deg, #d4af37 0%, #34d399 38%, #04120c 90%); }
 
     /* ── Hero ────────────────────────────────────────────── */
-    .hero { position: relative; text-align: center; padding: 56px 16px 8px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .hero { position: relative; padding: 56px 16px 8px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 26px; align-items: center; max-width: 1160px; margin: 0 auto; }
+    .hero-copy { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
     .hero::before {
       content: ""; position: absolute; top: 6%; left: 50%; transform: translateX(-50%);
       width: 640px; height: 310px; z-index: -1; pointer-events: none; background: var(--hero-ember); filter: blur(30px);
@@ -391,6 +409,26 @@
       filter: drop-shadow(0 6px 34px var(--hero-glow));
     }
     .lede { font-size: 1rem; line-height: 1.65; color: var(--muted); max-width: 580px; }
+
+    .hero-art { position: relative; margin: 0; }
+    .hero-art img {
+      display: block; width: 100%; height: min(440px, 46vw); object-fit: cover; object-position: center 38%;
+      border-radius: 22px; border: 1px solid var(--border-strong);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.05) inset, 0 0 110px var(--hero-glow);
+      animation: heroFloat 9s ease-in-out infinite;
+    }
+    .hero-art figcaption {
+      position: absolute; left: 14px; bottom: 14px; padding: 7px 13px; border-radius: 999px;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #fde68a; background: rgba(10,14,26,0.72); border: 1px solid rgba(253,230,138,0.35);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    @keyframes heroFloat { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -14px, 0); } }
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; max-width: 720px; }
+      .hero-art { order: 2; }
+      .hero-art img { height: 300px; object-position: center 35%; }
+    }
 
     .next-exam {
       display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 12px;
@@ -511,6 +549,7 @@
 
     /* ── Export ─────────────────────────────────────────── */
     .export-wrap { display: flex; flex-direction: column; gap: 14px; }
+    #mascot-segmented { flex-wrap: wrap; }
     .export-toolbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
       background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
@@ -539,11 +578,11 @@
 
     /* ── Card artwork: khatam watermark, lattice trim, corner ticks, row striping ── */
     /* Per-theme emblem art above the kicker */
-    .emblem { display: none; width: 98px; height: 98px; margin: -2px auto 2px; }
-    #capture-card.card-mythic .emblem-abyss,
-    #capture-card.card-light .emblem-parchment,
-    #capture-card.card-synth .emblem-synthwave,
-    #capture-card.card-grove .emblem-grove { display: block; }
+    .emblem { display: none; width: 100%; height: 132px; object-fit: cover; object-position: center 20%; border-radius: 14px; border: 1px solid var(--card-frame-soft); box-shadow: 0 14px 38px rgba(0,0,0,0.38); margin-bottom: 14px; }
+    #capture-card[data-mascot="abyss"] .emblem-abyss,
+    #capture-card[data-mascot="parchment"] .emblem-parchment,
+    #capture-card[data-mascot="synthwave"] .emblem-synthwave,
+    #capture-card[data-mascot="grove"] .emblem-grove { display: block; }
     .c-band {
       height: 15px; margin: 4px auto 2px; opacity: 0.9;
       -webkit-mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
@@ -612,7 +651,7 @@
     /* ── Print ──────────────────────────────────────────── */
     @media print {
       body { background: #fff; }
-      body::after, .side-rail { display: none !important; }
+      body::after, .side-rail, .bg-ambience { display: none !important; }
       .topbar, .hero, .tabs, .panel, .export-toolbar, .footer { display: none !important; }
       .app-shell { padding: 0; display: block; }
       #export-section { display: block !important; }
@@ -620,9 +659,16 @@
       #capture-card, #capture-card * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .blob, .stars, .hero-art img, .eyebrow .dot { animation: none !important; }
+    }
   </style>
 </head>
 <body>
+  <div class="bg-ambience" aria-hidden="true">
+    <span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span>
+    <span class="stars s1"></span><span class="stars s2"></span>
+  </div>
 
   <!-- Decorative khatam star behind the hero -->
   <!-- Side ornament rails (desktop only) -->
@@ -698,6 +744,7 @@
 
     <!-- Hero -->
     <section class="hero">
+      <div class="hero-copy">
       <span class="eyebrow"><span class="dot"></span>Fall 2026 · Timetable &amp; Exam Sheets</span>
       <h1>Your timetable &amp; exam sheet,<br /><span class="accent">sorted in one click.</span></h1>
       <p class="lede">Pick your section and get your routine instantly — or build a custom one across sections and auto-fill your exam date sheet straight from your timetable.</p>
@@ -721,6 +768,11 @@
           <span class="stat-value exam" id="meta-exam-badge">FINAL EXAMS</span>
         </div>
       </div>
+      </div>
+      <figure class="hero-art" aria-hidden="true">
+        <img src="assets/hero-study.jpg" alt="" width="928" height="1152" />
+        <figcaption>The night before exams</figcaption>
+      </figure>
     </section>
 
     <!-- Mode tabs -->
@@ -861,6 +913,16 @@
           </div>
         </div>
         <div class="toolbar-group">
+          <span class="toolbar-label">Mascot</span>
+          <div class="segmented" id="mascot-segmented" role="group" aria-label="Card mascot">
+            <button class="active" data-mascot="" onclick="setMascot(null, this)">Auto</button>
+            <button data-mascot="abyss" onclick="setMascot('abyss', this)">Knight</button>
+            <button data-mascot="parchment" onclick="setMascot('parchment', this)">Princess</button>
+            <button data-mascot="synthwave" onclick="setMascot('synthwave', this)">Robot</button>
+            <button data-mascot="grove" onclick="setMascot('grove', this)">Dino</button>
+          </div>
+        </div>
+        <div class="toolbar-group">
           <button class="btn-ghost" onclick="downloadCardPNG()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Download PNG
@@ -873,10 +935,10 @@
       </div>
 
       <div id="capture-card" class="card-mythic">
-        <img class="emblem emblem-abyss" alt="" aria-hidden="true" width="98" height="98" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5OCIgaGVpZ2h0PSI5OCIgdmlld0JveD0iMCAwIDEyMCAxMjAiPgogICAgICAgICAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTA5IiByeD0iMzQiIHJ5PSIzLjQiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMzIiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik02MCAzYy05IDctMTIuNSAxNS41LTcuNSAyMi41IDMtNiA1LjItOS42IDcuNS0xNC41IDIuMyA0LjkgNC41IDguNSA3LjUgMTQuNUM3Mi41IDE4LjUgNjkgMTAgNjAgM3oiIGZpbGw9IiNmYmJmMjQiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik0zMyA1NmEyNyAyNyAwIDAgMSA1NCAwdjlIMzN6IiBmaWxsPSIjYzdjYmRiIi8+CiAgICAgICAgICA8cGF0aCBkPSJNMzMgNTZhMjcgMjcgMCAwIDEgNTQgMHY0SDMzeiIgZmlsbD0iI2VlZjFmOCIgb3BhY2l0eT0iMC41NSIvPgogICAgICAgICAgPHJlY3QgeD0iNDEiIHk9IjUyLjUiIHdpZHRoPSIzOCIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iIzE3MWQzOCIvPgogICAgICAgICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI1NS41IiByPSIxLjE1IiBmaWxsPSIjZmJiZjI0Ii8+CiAgICAgICAgICA8cmVjdCB4PSI1MS41IiB5PSI2OCIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUiIGZpbGw9IiM4YjkzYjgiLz4KICAgICAgICAgIDxjaXJjbGUgY3g9IjI3IiBjeT0iODYiIHI9IjYiIGZpbGw9IiNjN2NiZGIiLz48Y2lyY2xlIGN4PSI5MyIgY3k9Ijg2IiByPSI2IiBmaWxsPSIjYzdjYmRiIi8+CiAgICAgICAgICA8cGF0aCBkPSJNMjUgMTA2YzMuNS0yMSAxNi0yOSAzNS0yOXMzMS41IDggMzUgMjl6IiBmaWxsPSIjOGI5M2I4Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNMjUgMTA2YzMuNS0yMSAxNi0yOSAzNS0yOXYyOXoiIGZpbGw9IiNhYWIxZDIiIG9wYWNpdHk9IjAuNjUiLz4KICAgICAgICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iOTQiIHI9IjQuNiIgZmlsbD0iI2ZiYmYyNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iOTQiIHI9IjIuMSIgZmlsbD0iI2Y1OWUwYiIvPgogICAgICAgICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoMjIgODggNTgpIj4KICAgICAgICAgICAgPHBhdGggZD0iTTg4IDlsNC4yIDUuNFY0Nkw4OCA1MS40IDgzLjggNDZWMTQuNHoiIGZpbGw9IiNlZWYxZjgiLz4KICAgICAgICAgICAgPHJlY3QgeD0iNzcuNSIgeT0iNDkiIHdpZHRoPSIyMSIgaGVpZ2h0PSI0LjYiIHJ4PSIyLjMiIGZpbGw9IiNmYmJmMjQiLz4KICAgICAgICAgICAgPHJlY3QgeD0iODUuNiIgeT0iNTMuNiIgd2lkdGg9IjQuOCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzNhMmMxMCIvPgogICAgICAgICAgICA8Y2lyY2xlIGN4PSI4OCIgY3k9IjY4LjYiIHI9IjIuNyIgZmlsbD0iI2ZiYmYyNCIvPgogICAgICAgICAgPC9nPgogICAgICAgIDwvc3ZnPg==">
-        <img class="emblem emblem-parchment" alt="" aria-hidden="true" width="98" height="98" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5OCIgaGVpZ2h0PSI5OCIgdmlld0JveD0iMCAwIDEyMCAxMjAiPgogICAgICAgICAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTEwIiByeD0iMzYiIHJ5PSIzLjQiIGZpbGw9IiMxYzE5MTciIG9wYWNpdHk9IjAuMTgiLz4KICAgICAgICAgIDxjaXJjbGUgY3g9IjI0IiBjeT0iMTAzIiByPSIyIiBmaWxsPSIjMGY3NjZlIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSIxMDMiIHI9IjIiIGZpbGw9IiMwZjc2NmUiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik02MCAzNCBMODggMTA2IEwzMiAxMDYgWiIgZmlsbD0iI2I5MWMxYyIvPgogICAgICAgICAgPHBhdGggZD0iTTYwIDM0IEw3MyAxMDYgTDQ3IDEwNiBaIiBmaWxsPSIjOWYxYTFhIiBvcGFjaXR5PSIwLjg1Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNMzguNSA5NiBMODEuNSA5NiBMODUgMTAzIEwzNSAxMDMgWiIgZmlsbD0iIzBmNzY2ZSIvPgogICAgICAgICAgPHJlY3QgeD0iNTEiIHk9IjU3IiB3aWR0aD0iMTgiIGhlaWdodD0iNC40IiBmaWxsPSIjZTNiOTNmIi8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjIzIiByPSIxMS42IiBmaWxsPSIjZjZjZmE2Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNNDguNCAyMi41YTExLjYgMTEuNiAwIDAgMSAyMy4yIDBsLTEuOSAyLjZhMTMuNSAxMy41IDAgMCAwLTE5LjQgMHoiIGZpbGw9IiMzZjJkMjAiLz4KICAgICAgICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iOC4yIiByPSI1LjIiIGZpbGw9IiMzZjJkMjAiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik00OS41IDEzLjUgTDUzLjggNSBMNTguNiAxMS42IEw2MC4yIDMuNCBMNjEuOCAxMS42IEw2Ni4yIDUgTDcwLjUgMTMuNSBaIiBmaWxsPSIjZTNiOTNmIi8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI1NS40IiBjeT0iMjMuNSIgcj0iMS4xNSIgZmlsbD0iIzFjMTkxNyIvPjxjaXJjbGUgY3g9IjY0LjYiIGN5PSIyMy41IiByPSIxLjE1IiBmaWxsPSIjMWMxOTE3Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNNTYuNiAyNy42IFE2MCAyOS45IDYzLjQgMjcuNiIgc3Ryb2tlPSIjMWMxOTE3IiBzdHJva2Utd2lkdGg9IjEuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI1MS4yIiBjeT0iMjYuNCIgcj0iMS41IiBmaWxsPSIjZTA3ODU2IiBvcGFjaXR5PSIwLjU1Ii8+PGNpcmNsZSBjeD0iNjguOCIgY3k9IjI2LjQiIHI9IjEuNSIgZmlsbD0iI2UwNzg1NiIgb3BhY2l0eT0iMC41NSIvPgogICAgICAgIDwvc3ZnPg==">
-        <img class="emblem emblem-synthwave" alt="" aria-hidden="true" width="98" height="98" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5OCIgaGVpZ2h0PSI5OCIgdmlld0JveD0iMCAwIDEyMCAxMjAiPgogICAgICAgICAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTEyIiByeD0iMzYiIHJ5PSIyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmMmE4NSIgc3Ryb2tlLXdpZHRoPSIxLjYiIG9wYWNpdHk9IjAuNyIvPgogICAgICAgICAgPGxpbmUgeDE9IjYwIiB5MT0iNiIgeDI9IjYwIiB5Mj0iMTciIHN0cm9rZT0iIzAwZjVkNCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjUiIHI9IjMuNCIgZmlsbD0iI2ZmMmE4NSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNSIgcj0iNi41IiBmaWxsPSIjZmYyYTg1IiBvcGFjaXR5PSIwLjM1Ii8+CiAgICAgICAgICA8cmVjdCB4PSIyOSIgeT0iMTgiIHdpZHRoPSI2MiIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSIjMjQxMjQ1IiBzdHJva2U9IiMwMGY1ZDQiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICAgICAgPHJlY3QgeD0iMzgiIHk9IjI5IiB3aWR0aD0iNDQiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjMGYwMjFmIi8+CiAgICAgICAgICA8cmVjdCB4PSI0NSIgeT0iMzQuNSIgd2lkdGg9IjcuNSIgaGVpZ2h0PSI1LjUiIHJ4PSIyLjYiIGZpbGw9IiNmZjJhODUiLz4KICAgICAgICAgIDxyZWN0IHg9IjY3LjUiIHk9IjM0LjUiIHdpZHRoPSI3LjUiIGhlaWdodD0iNS41IiByeD0iMi42IiBmaWxsPSIjZmYyYTg1Ii8+CiAgICAgICAgICA8bGluZSB4MT0iNTIiIHkxPSI1MiIgeDI9IjY4IiB5Mj0iNTIiIHN0cm9rZT0iIzAwZjVkNCIgc3Ryb2tlLXdpZHRoPSIxLjYiIG9wYWNpdHk9IjAuNzUiLz4KICAgICAgICAgIDxyZWN0IHg9IjUyIiB5PSI1OCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjQuNSIgZmlsbD0iIzAwZjVkNCIgb3BhY2l0eT0iMC44NSIvPgogICAgICAgICAgPHJlY3QgeD0iMzMiIHk9IjYzIiB3aWR0aD0iNTQiIGhlaWdodD0iMzgiIHJ4PSIxMCIgZmlsbD0iIzJhMGY0ZCIgc3Ryb2tlPSIjMDBmNWQ0IiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgICAgICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI4MSIgcj0iNy40IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMGY1ZDQiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iODEiIHI9IjIuNiIgZmlsbD0iI2ZmMmE4NSIvPgogICAgICAgICAgPGNpcmNsZSBjeD0iNDIiIGN5PSI3MCIgcj0iMS43IiBmaWxsPSIjZmYyYTg1Ii8+PGNpcmNsZSBjeD0iNzgiIGN5PSI3MCIgcj0iMS43IiBmaWxsPSIjMDBmNWQ0Ii8+CiAgICAgICAgICA8cmVjdCB4PSIyNCIgeT0iNjciIHdpZHRoPSI3IiBoZWlnaHQ9IjIyIiByeD0iMy41IiBmaWxsPSIjMjQxMjQ1IiBzdHJva2U9IiMwMGY1ZDQiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgICAgICAgICA8cmVjdCB4PSI4OSIgeT0iNjciIHdpZHRoPSI3IiBoZWlnaHQ9IjIyIiByeD0iMy41IiBmaWxsPSIjMjQxMjQ1IiBzdHJva2U9IiMwMGY1ZDQiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgICAgICAgICA8cmVjdCB4PSI0NSIgeT0iMTAxIiB3aWR0aD0iOC41IiBoZWlnaHQ9IjkiIGZpbGw9IiMyNDEyNDUiIHN0cm9rZT0iIzAwZjVkNCIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KICAgICAgICAgIDxyZWN0IHg9IjY2LjUiIHk9IjEwMSIgd2lkdGg9IjguNSIgaGVpZ2h0PSI5IiBmaWxsPSIjMjQxMjQ1IiBzdHJva2U9IiMwMGY1ZDQiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgICAgICAgPC9zdmc+">
-        <img class="emblem emblem-grove" alt="" aria-hidden="true" width="98" height="98" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5OCIgaGVpZ2h0PSI5OCIgdmlld0JveD0iMCAwIDEyMCAxMjAiPgogICAgICAgICAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTEwIiByeD0iMzciIHJ5PSIzLjQiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMzIiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik0xNyA0NiBMMjYgNzIgTDggNzIgWiIgZmlsbD0iIzBmM2EyNCIvPjxyZWN0IHg9IjE1IiB5PSI3MCIgd2lkdGg9IjQuNCIgaGVpZ2h0PSI4IiBmaWxsPSIjMGYzYTI0Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNMTAxIDU2IEwxMDggNzYgTDk0IDc2IFoiIGZpbGw9IiMwZjNhMjQiLz48cmVjdCB4PSI5OS40IiB5PSI3NCIgd2lkdGg9IjMuNiIgaGVpZ2h0PSI3IiBmaWxsPSIjMGYzYTI0Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNMzEgODggQzE5IDg2IDEwIDkzIDYgMTAwIEMxOSA5OS41IDI4IDk3LjUgMzcgOTQgWiIgZmlsbD0iIzJlYTM3YyIvPgogICAgICAgICAgPGVsbGlwc2UgY3g9IjU4IiBjeT0iODgiIHJ4PSIyNyIgcnk9IjE0IiBmaWxsPSIjMmVhMzdjIi8+CiAgICAgICAgICA8ZWxsaXBzZSBjeD0iNTgiIGN5PSI5MyIgcng9IjE5IiByeT0iOC41IiBmaWxsPSIjNmVlN2I3IiBvcGFjaXR5PSIwLjgiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik03NSA4MiBDNzggNjIgNzQgNDYgNjYgMzUgTDc0LjUgMzAuNSBDODUgNDMuNSA4OS41IDYzIDg4IDg0IFoiIGZpbGw9IiMyZWEzN2MiLz4KICAgICAgICAgIDxlbGxpcHNlIGN4PSI2NS41IiBjeT0iMjguNSIgcng9IjguNiIgcnk9IjYuMiIgZmlsbD0iIzM0ZDM5OSIgdHJhbnNmb3JtPSJyb3RhdGUoLTE0IDY1LjUgMjguNSkiLz4KICAgICAgICAgIDxjaXJjbGUgY3g9IjY4LjYiIGN5PSIyNy4yIiByPSIxLjE1IiBmaWxsPSIjMDQxMjBjIi8+CiAgICAgICAgICA8cGF0aCBkPSJNNjEuNCAzMC42IFE2NCAzMi40IDY2LjYgMzEuMiIgc3Ryb2tlPSIjMDQxMjBjIiBzdHJva2Utd2lkdGg9IjEuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgICAgICA8cmVjdCB4PSIzOCIgeT0iOTciIHdpZHRoPSI2LjUiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMWY3YTU0Ii8+PHJlY3QgeD0iNTIiIHk9Ijk5IiB3aWR0aD0iNi41IiBoZWlnaHQ9IjExIiByeD0iMyIgZmlsbD0iIzFmN2E1NCIvPjxyZWN0IHg9IjY2IiB5PSI5OSIgd2lkdGg9IjYuNSIgaGVpZ2h0PSIxMSIgcng9IjMiIGZpbGw9IiMxZjdhNTQiLz48cmVjdCB4PSI3OSIgeT0iOTciIHdpZHRoPSI2LjUiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMWY3YTU0Ii8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI0OCIgY3k9Ijc5LjUiIHI9IjEuOCIgZmlsbD0iI2Q0YWYzNyIvPjxjaXJjbGUgY3g9IjU4IiBjeT0iNzUuNSIgcj0iMS41IiBmaWxsPSIjZDRhZjM3Ii8+PGNpcmNsZSBjeD0iNjgiIGN5PSI3OS41IiByPSIxLjgiIGZpbGw9IiNkNGFmMzciLz4KICAgICAgICA8L3N2Zz4=">
+        <img class="emblem emblem-abyss" alt="" aria-hidden="true" src="assets/mascot-midnight.jpg" />
+        <img class="emblem emblem-parchment" alt="" aria-hidden="true" src="assets/mascot-paper.jpg" />
+        <img class="emblem emblem-synthwave" alt="" aria-hidden="true" src="assets/mascot-synthwave.jpg" />
+        <img class="emblem emblem-grove" alt="" aria-hidden="true" src="assets/mascot-grove.jpg" />
         <div class="c-kicker">Fall 2026</div>
         <div class="c-title" id="card-heading">BDS-5A</div>
         <div class="c-sub" id="card-subheading">Total Enrolled: 14 Credit Hours</div>
@@ -1162,9 +1224,31 @@
     const THEME_CARD_MAP = { abyss: 'card-mythic', parchment: 'card-light', synthwave: 'card-synth', grove: 'card-grove' };
     const VALID_THEMES = Object.keys(THEME_CARD_MAP);
 
+    const CARD_MASCOT = { 'card-mythic': 'abyss', 'card-light': 'parchment', 'card-synth': 'synthwave', 'card-grove': 'grove' };
+    let mascotOverride = null;
+    try { mascotOverride = localStorage.getItem('mythic-mascot') || null; } catch (e) {}
+    if (mascotOverride && !Object.values(CARD_MASCOT).includes(mascotOverride)) mascotOverride = null;
+
+    function applyMascot() {
+      const card = document.getElementById('capture-card');
+      if (!card) return;
+      const cardCls = [...card.classList].find(c => CARD_MASCOT[c]) || 'card-mythic';
+      card.dataset.mascot = mascotOverride || CARD_MASCOT[cardCls];
+      document.querySelectorAll('#mascot-segmented button').forEach(b => {
+        b.classList.toggle('active', (b.dataset.mascot || null) === mascotOverride);
+      });
+    }
+
+    function setMascot(name, btn) {
+      mascotOverride = name || null;
+      try { mascotOverride ? localStorage.setItem('mythic-mascot', mascotOverride) : localStorage.removeItem('mythic-mascot'); } catch (e) {}
+      applyMascot();
+    }
+
     function syncCardUI(card) {
       document.getElementById('capture-card').className = card;
       document.querySelectorAll('#theme-segmented button').forEach(b => b.classList.toggle('active', b.dataset.card === card));
+      applyMascot();
     }
 
     function setCardStyle(cls, btn) {
