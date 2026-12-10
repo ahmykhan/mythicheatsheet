@@ -1,7 +1,7 @@
 window.TIMETABLE_DATA = {
   "meta": {
     "site": "mythicheatsheet.netlify.app",
-    "lastUpdated": "10 DECEMBER 2026 11:08 AM",
+    "lastUpdated": "11 DECEMBER 2026 02:28 AM",
     "version": "Fall 2026 FSC v1.1.5",
     "dsVersion": "stu-V1.6",
     "examType": "FINAL EXAMS",
@@ -9877,7 +9877,7 @@ window.TIMETABLE_DATA = {
       "day": "Friday",
       "slot": "1:00 - 4:00",
       "code": "CL1002*",
-      "course": "Programming Fundamentals - Lab (DS, CY) (2:30pm -5:30pm)"
+      "course": "Programming Fundamentals - Lab (DS, CY,SE) (2:30pm -5:30pm)"
     },
     {
       "date": "18-Dec-2026",
@@ -9947,7 +9947,7 @@ window.TIMETABLE_DATA = {
       "day": "Saturday",
       "slot": "1:00 - 4:00",
       "code": "CL1002",
-      "course": "Programming Fundamentals - Lab (CS, SE, AI)"
+      "course": "Programming Fundamentals - Lab (CS, AI)"
     },
     {
       "date": "19-Dec-2026",
@@ -10122,7 +10122,7 @@ window.TIMETABLE_DATA = {
       "day": "Monday",
       "slot": "1:00 - 4:00",
       "code": "EL2003",
-      "course": "Computer Organization and Assembly Language - Lab (CS, SE, AI)"
+      "course": "Computer Organization and Assembly Language - Lab (CS, AI)"
     },
     {
       "date": "21-Dec-2026",
@@ -10213,7 +10213,7 @@ window.TIMETABLE_DATA = {
       "day": "Tuesday",
       "slot": "1:00 - 4:00",
       "code": "EL2003*",
-      "course": "Computer Organization and Assembly Language - Lab (DS, CY)"
+      "course": "Computer Organization and Assembly Language - Lab (DS, CY,SE)"
     },
     {
       "date": "23-Dec-2026",
